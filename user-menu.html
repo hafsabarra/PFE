@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Popup</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== USER AREA ===== */
+
+.user-area{
+  position:relative;
+}
+
+/* ===== POPUP ===== */
+
+.user-popup{
+  position:absolute;
+  bottom:70px;   /* مهم بزاف */
+  left:0;
+  width:280px;
+  background:var(--card);
+  border-radius:18px;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+
+  opacity:0;
+  transform:translateY(10px);
+  pointer-events:none;
+  transition:.2s ease;
+
+  border:1px solid rgba(0,0,0,.06);
+  box-shadow:
+    0 10px 25px rgba(0,0,0,.08),
+    0 20px 60px rgba(0,0,0,.12);
+}
+
+body.dark .user-popup{
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:
+    0 10px 25px rgba(0,0,0,.5),
+    0 20px 60px rgba(0,0,0,.7);
+}
+
+.user-popup.active{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+</style>
+</head>
+
+<body>
+<div class="user-popup" id="userPopup">
+
+  <!-- HEADER -->
+  <div class="popup-header">
+    <div class="avatar">HB</div>
+    <div>
+      <div class="user-name">Hafsa Barra</div>
+      <div class="user-username">@hafsabarra7</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PROFILE -->
+  <a href="#" class="popup-item">
+    <svg viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2" fill="none"/>
+      <path d="M4 20c2-4 14-4 16 0" stroke="currentColor" stroke-width="2" fill="none"/>
+    </svg>
+    Profile
+  </a>
+
+  <!-- SETTINGS -->
+  <a href="#" class="popup-item">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"
+        stroke="currentColor" stroke-width="1.8" fill="none"/>
+      <path d="M19.4 15a1 1 0 0 0 .2 1.1l.1.1
+               a2 2 0 1 1-2.8 2.8l-.1-.1
+               a1 1 0 0 0-1.1-.2
+               1 1 0 0 0-.6.9V21
+               a2 2 0 1 1-4 0v-.2
+               a1 1 0 0 0-.6-.9
+               1 1 0 0 0-1.1.2l-.1.1
+               a2 2 0 1 1-2.8-2.8l.1-.1
+               a1 1 0 0 0 .2-1.1
+               1 1 0 0 0-.9-.6H3
+               a2 2 0 1 1 0-4h.2
+               a1 1 0 0 0 .9-.6
+               1 1 0 0 0-.2-1.1l-.1-.1
+               a2 2 0 1 1 2.8-2.8l.1.1
+               a1 1 0 0 0 1.1.2H8
+               a1 1 0 0 0 .6-.9V3
+               a2 2 0 1 1 4 0v.2
+               a1 1 0 0 0 .6.9
+               1 1 0 0 0 1.1-.2l.1-.1
+               a2 2 0 1 1 2.8 2.8l-.1.1
+               a1 1 0 0 0-.2 1.1V8
+               c0 .4.2.7.6.9.2.1.4.1.6.1H21
+               a2 2 0 1 1 0 4h-.2
+               c-.4 0-.7.2-.9.6z"
+        stroke="currentColor" stroke-width="1.8" fill="none"/>
+    </svg>
+    Settings
+  </a>
+
+  <!-- SECURITY -->
+  <a href="#" class="popup-item">
+    <svg viewBox="0 0 24 24">
+      <rect x="4" y="10" width="16" height="10" rx="3"
+        stroke="currentColor" stroke-width="2" fill="none"/>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3"
+        stroke="currentColor" stroke-width="2" fill="none"/>
+    </svg>
+    Security
+  </a>
+
+  <!-- NOTIFICATIONS -->
+  <a href="#" class="popup-item">
+    <svg viewBox="0 0 24 24">
+      <path d="M6 17h12"
+        stroke="currentColor" stroke-width="2" fill="none"/>
+      <path d="M8 17V11a4 4 0 0 1 8 0v6"
+        stroke="currentColor" stroke-width="2" fill="none"/>
+      <path d="M10 20a2 2 0 0 0 4 0"
+        stroke="currentColor" stroke-width="2" fill="none"/>
+    </svg>
+    Notifications
+  </a>
+
+  <div class="divider"></div>
+
+  <!-- LOGOUT -->
+  <button class="logout-btn">
+    <svg viewBox="0 0 24 24">
+      <path d="M16 17l5-5-5-5M21 12H9M13 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1"
+        stroke="currentColor" stroke-width="2" fill="none"/>
+    </svg>
+    Log out
+  </button>
+
+</div>
+
+<script>
+const trigger = document.getElementById("userTrigger");
+const popup = document.getElementById("userPopup");
+
+trigger.addEventListener("click",(e)=>{
+  e.stopPropagation();
+  popup.classList.toggle("active");
+});
+
+document.addEventListener("click",()=>{
+  popup.classList.remove("active");
+});
+</script>
+
+</body>
+</html>

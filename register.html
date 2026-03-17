@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoopManager – Inscription</title>
+
+<script>
+(function () {
+  const theme = localStorage.getItem("theme");
+  if (theme === "dark") {
+    document.addEventListener("DOMContentLoaded", () => {
+      document.body.classList.add("dark");
+    });
+  }
+})();
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#F0F1F4;
+ --card:#FFFFFF;
+ --text:#1E1E2F;
+ --muted:#6C6F93;
+ --primary:#6D28D9;
+ --primary-soft:#EDE9FE;
+ --border:#E0E3EB;
+}
+body.dark{
+ --bg:#0F1020;
+ --card:#17182B;
+ --text:#EAEAF0;
+ --muted:#9A9CB8;
+ --primary:#8B5CF6;
+ --primary-soft:#2A2445;
+ --border:#2E314F;
+}
+
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Inter,sans-serif;
+background:
+  radial-gradient(circle at 15% 15%, rgba(109,40,217,.06), transparent 40%),
+  radial-gradient(circle at 85% 85%, rgba(99,102,241,.06), transparent 40%),
+  var(--bg);
+
+ color:var(--text);
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+
+/* THEME BUTTON (MOON/SUN STYLE) */
+.theme-btn{
+ width:48px;
+ height:48px;
+ border-radius:16px;
+ border:2px solid #3A3D5C;
+ background:linear-gradient(145deg,#1B1D2E,#121322);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ cursor:pointer;
+ transition:.3s;
+ padding:0;
+}
+.theme-btn:hover{
+ box-shadow: 0 12px 35px rgba(109,40,217,.55);
+ transform: translateY(-1px);
+}
+
+.theme-btn svg{
+ width:22px;
+ height:22px;
+ color:white;
+}
+body:not(.dark) .theme-btn{
+ background:linear-gradient(145deg,#ffffff,#e9ecf4);
+ border:2px solid #d6daea;
+}
+body:not(.dark) .theme-btn svg{
+ color:#2d2f4a;
+}
+.theme-btn{
+ position:fixed;
+ top:12px;
+ right:32px;
+}
+
+
+ 
+
+h2{margin:0 0 8px}
+p{margin:0 0 22px;color:var(--muted);font-size:14px}
+
+.form-group{margin-bottom:12px}
+input{
+ width:100%;
+ padding:12px 14px;
+ border-radius:12px;
+ border:1px solid var(--border);
+ background:var(--bg);
+ color:var(--text);
+ font-size:14px;
+}
+input:focus{
+ outline:none;
+ border-color:var(--primary);
+ box-shadow:0 0 0 3px rgba(109,40,217,.20);
+ transition: border .2s ease, box-shadow .2s ease;
+
+}
+
+/* ===== EYE TOGGLE ===== */
+.eye-toggle{
+  position:absolute;
+  right:15px;
+  top:50%;
+  transform:translateY(-50%);
+  width:24px;
+  height:24px;
+  fill:none;
+  stroke:var(--muted);
+  cursor:pointer;
+  transition: stroke 0.3s;
+}
+.eye-toggle:hover{
+  stroke:var(--primary);
+}
+
+.btn{
+  width:100%;
+  border:none;
+  padding:12px;
+  border-radius:12px;
+  background:var(--primary);
+  color:#fff;
+  font-size:15px;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.btn::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:12px;
+  background:linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255,255,255,.3),
+    transparent 70%
+  );
+  transform:translateX(-100%);
+  transition:.6s;
+}
+
+.btn:hover::after{
+  transform:translateX(100%);
+}
+
+
+.link{
+ margin-top:14px;
+ text-align:center;
+ font-size:13px;
+ color:var(--muted);
+}
+.link a{
+ color:var(--primary);
+ text-decoration:none;
+}
+
+
+.login-topbar{
+  position:fixed;
+  top:12px;
+  left:0;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  z-index:1000;
+}
+
+
+
+.lang{
+  display:flex;
+  gap:22px;
+  font-size:16px;
+  font-weight:500;
+}
+
+.lang span{
+  cursor:pointer;
+  color:var(--muted);
+  transition:color .25s, font-weight .25s;
+}
+
+.lang span.active{
+  color:var(--text);        /* بحال الصورة */
+  font-weight:700;
+}
+.login{
+  width:100%;
+  max-width:400px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:40px;
+box-shadow:
+  0 18px 40px rgba(0,0,0,.10),
+  inset 0 1px 0 rgba(255,255,255,.4);
+transition: transform .25s ease, box-shadow .25s ease;
+
+animation:fadeUp .6s ease;
+}
+
+@keyframes fadeUp{
+ from{
+  opacity:0;
+  transform:translateY(20px);
+ }
+ to{
+  opacity:1;
+  transform:translateY(0);
+ }
+}
+
+.login:hover{
+ transform:translateY(-4px);
+}
+.label{
+  display:block;
+  margin-bottom:6px;
+  font-size:13px;
+  font-weight:500;
+  color:var(--muted);
+}
+.btn{
+ margin-top:20px;
+ 
+transition:transform .2s ease, box-shadow .2s ease;
+}
+
+.btn:hover{
+ transform:translateY(-2px);
+ box-shadow:0 10px 25px rgba(109,40,217,.35);
+}
+
+
+
+
+
+</style>
+</head>
+
+<body>
+<div class="login-topbar">
+  <div class="lang">
+    <span id="frBtn" onclick="setLang('fr')">Français</span>
+    <span id="enBtn" onclick="setLang('en')">English</span>
+  </div>
+ 
+  <!-- Theme toggle -->
+ <button class="theme-btn" onclick="toggleTheme()">
+
+  <!-- SUN -->
+  <svg id="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2" fill="none"/>
+    <g stroke="currentColor" stroke-width="2">
+      <line x1="12" y1="1" x2="12" y2="4"/>
+      <line x1="12" y1="20" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/>
+      <line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="4" y2="12"/>
+      <line x1="20" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/>
+      <line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/>
+    </g>
+  </svg>
+
+  <!-- MOON -->
+  <svg id="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="display:none">
+    <path fill="currentColor"
+      d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z"/>
+  </svg>
+
+</button>
+
+</div>
+
+
+
+<div class="login">
+
+
+  <h2 data-i18n="title"></h2>
+  <p data-i18n="subtitle"></p>
+
+<form id="signupForm">
+
+
+<div class="form-group">
+  <label class="label" data-i18n-label="name"></label>
+  <input type="text" data-i18n-placeholder="name" required>
+</div>
+
+<div class="form-group">
+  <label class="label" data-i18n-label="email"></label>
+  <input type="email" data-i18n-placeholder="email" required>
+</div>
+<div class="form-group">
+  <label class="label" data-i18n-label="password"></label>
+  <div style="position:relative;">
+    <input type="password" id="password" required>
+    <svg class="eye-toggle" id="eye" onclick="togglePassword()" viewBox="0 0 24 24">
+      <path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </svg>
+    <small id="passwordError" style="color:red;display:none;"></small>
+  </div>
+</div>
+
+
+<div style="position:relative;">
+    <label class="label" data-i18n-label="confirm"></label>
+  <input type="password" id="confirmPassword" required>
+  <svg class="eye-toggle" id="eyeConfirm" onclick="toggleConfirmPassword()" viewBox="0 0 24 24">
+    <path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7z"/>
+    <circle cx="12" cy="12" r="3"/>
+  </svg>
+</div>
+
+ <button type="submit" class="btn" data-i18n="signup"></button>
+
+
+  </form>
+
+  <div class="link">
+    <span data-i18n="haveAccount"></span>
+    <a href="1.html" data-i18n="login"></a>
+  </div>
+
+</div>
+<script >
+
+
+const i18n = {
+ fr:{
+  title:"Créer un compte",
+  subtitle:"Inscription à CoopManager",
+  name:"Nom complet",
+  email:"Adresse email",
+  password:"Mot de passe",
+  confirm:"Confirmer le mot de passe",
+  signup:"S’inscrire",
+  haveAccount:"Vous avez déjà un compte ? ",
+  login:"Se connecter"
+ },
+ en:{
+  title:"Create account",
+  subtitle:"Register to CoopManager",
+  name:"Full name",
+  email:"Email address",
+  password:"Password",
+  confirm:"Confirm password",
+  signup:"Sign up",
+  haveAccount:"Already have an account? ",
+  login:"Login"
+ }
+};
+
+function setLang(lang){
+ localStorage.setItem("lang",lang);
+ applyLang(lang);
+}
+
+function applyLang(lang){
+  document.documentElement.lang = lang;
+
+  // Titles, buttons, texts
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key = el.dataset.i18n;
+    if(i18n[lang] && i18n[lang][key]){
+      el.textContent = i18n[lang][key];
+    }
+  });
+
+  // ✅ Labels
+  document.querySelectorAll("[data-i18n-label]").forEach(el=>{
+    const key = el.dataset.i18nLabel;
+    if(i18n[lang] && i18n[lang][key]){
+      el.textContent = i18n[lang][key];
+    }
+  });
+
+  const frBtn = document.getElementById("frBtn");
+  const enBtn = document.getElementById("enBtn");
+
+  if(frBtn && enBtn){
+    frBtn.classList.toggle("active", lang === "fr");
+    enBtn.classList.toggle("active", lang === "en");
+  }
+  // ✅ Placeholders
+document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+  const key = el.dataset.i18nPlaceholder;
+  if(i18n[lang] && i18n[lang][key]){
+    el.placeholder = i18n[lang][key];
+  }
+});
+
+}
+
+
+applyLang(localStorage.getItem("lang") || "fr");
+
+function toggleTheme() {
+  const body = document.body;
+  const isDark = body.classList.toggle("dark");
+
+  localStorage.setItem("theme", isDark ? "dark" : "light");
+
+  // تبديل الأيقونات
+  document.getElementById("sun").style.display  = isDark ? "none" : "block";
+  document.getElementById("moon").style.display = isDark ? "block" : "none";
+}
+document.addEventListener("DOMContentLoaded", () => {
+  const isDark = document.body.classList.contains("dark");
+
+  document.getElementById("sun").style.display  = isDark ? "none" : "block";
+  document.getElementById("moon").style.display = isDark ? "block" : "none";
+});
+
+const passwordInput = document.getElementById('password');
+const confirmInput = document.getElementById('confirmPassword');
+const passwordError = document.getElementById('passwordError');
+const confirmError = document.getElementById('confirmError');
+
+// Toggle Password
+function togglePassword(){
+  const type = passwordInput.type === "password" ? "text" : "password";
+  passwordInput.type = type;
+  document.getElementById("eye").style.stroke = type === "password" ? "var(--muted)" : "var(--primary)";
+}
+  function toggleConfirmPassword() {
+  const input = document.getElementById("confirmPassword");
+  const eye = document.getElementById("eyeConfirm");
+  if(input.type === "password"){
+    input.type = "text";
+    eye.style.stroke = "var(--primary)";
+  } else {
+    input.type = "password";
+    eye.style.stroke = "var(--muted)";
+  }
+}
+
+
+// Validation on submit
+document.getElementById('signupForm').addEventListener('submit', e => {
+  let valid = true;
+  passwordError.style.display = 'none';
+  confirmError.style.display = 'none';
+
+  if(passwordInput.value.length < 8){
+    passwordError.textContent = 'Le mot de passe doit contenir au moins 8 caractères';
+    passwordError.style.display = 'block';
+    valid = false;
+  }
+  if(passwordInput.value !== confirmInput.value){
+    confirmError.textContent = 'Les mots de passe ne correspondent pas';
+    confirmError.style.display = 'block';
+    valid = false;
+  }
+
+  if(!valid) e.preventDefault();
+});
+
+
+
+</script>
+
+
+
+</body>
+</html>

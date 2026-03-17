@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notifications - CoopManager</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#F4F6FB;
+ --card:#FFFFFF;
+ --text:#1E1E2F;
+ --muted:#6C6F93;
+ --border:#E0E3EB;
+ --primary:#6D28D9;
+ --danger:#DC2626;
+}
+
+body.dark{
+ --bg:#0F1020;
+ --card:#17182B;
+ --text:#EAEAF0;
+ --muted:#9A9CB8;
+ --border:#2E314F;
+ --primary:#8B5CF6;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ font-family:Inter,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ transition:.3s;
+}
+
+/* CONTAINER */
+
+.container{
+ max-width:1100px;
+ margin:60px auto;
+ padding:40px;
+ background:var(--card);
+ border-radius:28px;
+ box-shadow:0 30px 80px rgba(0,0,0,.08);
+ display:flex;
+ flex-direction:column;
+ gap:30px;
+ transition:.3s;
+}
+
+/* HEADER */
+
+.topbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.header-left{
+ display:flex;
+ flex-direction:column;
+}
+
+.header-accent{
+ width:60px;
+ height:4px;
+ background:linear-gradient(to right,#6D28D9,#8B5CF6);
+ border-radius:8px;
+ margin-top:8px;
+}
+
+/* CONTROLS */
+
+.controls{
+ display:flex;
+ gap:12px;
+ align-items:center;
+}
+
+/* ===== LANGUAGE STYLE (PRO STYLE) ===== */
+
+.lang{
+  display:flex;
+  gap:14px;
+  align-items:center;
+}
+
+.lang button{
+  border:none;
+  background:none;
+  font-size:13px;
+  cursor:pointer;
+  color:var(--muted);
+  padding:6px 10px;
+  transition:.2s;
+}
+
+.lang button:hover{
+  color:var(--text);
+}
+
+.lang button.active{
+  color:var(--text);
+  font-weight:600;
+}
+/* THEME BUTTON */
+.theme-btn{
+ width:48px;
+ height:48px;
+ border-radius:16px;
+ border:2px solid #3A3D5C;
+ background:linear-gradient(145deg,#1B1D2E,#121322);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ cursor:pointer;
+ padding:0;
+}
+
+.theme-btn svg{
+ width:22px;
+ height:22px;
+ color:white;
+}
+body:not(.dark) .theme-btn{
+ background:linear-gradient(145deg,#ffffff,#e9ecf4);
+ border:2px solid #d6daea;
+}
+
+body:not(.dark) .theme-btn svg{
+ color:#2d2f4a;
+}
+
+/* STATS BAR */
+
+.stats-bar{
+ display:flex;
+ gap:20px;
+}
+
+.stat{
+ flex:1;
+ padding:16px;
+ border-radius:16px;
+ border:1px solid var(--border);
+ background:var(--bg);
+ display:flex;
+ flex-direction:column;
+ gap:4px;
+}
+
+.stat-title{
+ font-size:12px;
+ color:var(--muted);
+}
+
+.stat-value{
+ font-size:18px;
+ font-weight:600;
+}
+
+/* SEARCH */
+.search-bar input{
+ flex:1;
+ padding:10px 14px;
+ border-radius:14px;
+ border:1px solid var(--border);
+ background:var(--card);
+ color:var(--text);
+ transition:.3s;
+}
+
+.search-bar input:focus{
+ outline:none;
+ border:1px solid var(--primary);
+ box-shadow:0 0 0 3px rgba(109,40,217,.15);
+}
+.search-bar{
+ display:flex;
+ gap:12px;
+}
+
+.search-bar input{
+ flex:1;
+ padding:10px 14px;
+ border-radius:14px;
+ border:1px solid var(--border);
+}
+
+/* LIST */
+
+.notifications-list{
+ display:flex;
+ flex-direction:column;
+ gap:14px;
+ min-height:200px;
+}
+
+.notification-card{
+ padding:18px;
+ border-radius:18px;
+ border:1px solid var(--border);
+ display:flex;
+ justify-content:space-between;
+ gap:20px;
+ transition:.2s;
+}
+
+.notification-card:hover{
+ transform:translateY(-3px);
+ box-shadow:0 12px 35px rgba(109,40,217,.08);
+}
+
+.notification-content{
+ display:flex;
+ flex-direction:column;
+ gap:6px;
+}
+
+.notification-title{
+ font-weight:600;
+}
+
+.notification-meta{
+ font-size:12px;
+ color:var(--muted);
+}
+
+.empty-state{
+ text-align:center;
+ padding:60px;
+ border:1px dashed var(--border);
+ border-radius:20px;
+ color:var(--muted);
+}
+
+/* PAGINATION */
+
+.pagination{
+ display:flex;
+ justify-content:flex-end;
+ gap:10px;
+}
+.page-btn{
+ padding:6px 12px;
+ border-radius:10px;
+ border:1px solid var(--border);
+ background:transparent;
+ cursor:pointer;
+}
+
+.page-btn.active{
+ background:var(--primary);
+ color:white;
+ border:none;
+}
+.close-btn{
+ position:absolute;
+ top:20px;   /* نقصناها شوية */
+ right:20px; /* نقصناها شوية */
+ background:none;
+ border:none;
+ font-size:20px;
+ cursor:pointer;
+ color:var(--muted);
+ transition:.2s;
+}
+
+.close-btn:hover{
+ color:var(--primary);
+ transform:scale(1.1);
+}
+.container{
+ position:relative;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <button class="close-btn" onclick="goBack()">✕</button>
+
+<div class="topbar">
+ <div class="header-left">
+   <h2 data-i18n="title">Notifications</h2>
+   <div class="header-accent"></div>
+ </div>
+
+ <div class="controls">
+   <div class="lang">
+      <button id="frBtn" onclick="setLang('fr')">Français</button>
+    <button id="enBtn" onclick="setLang('en')">English</button>
+   </div>
+
+  <button class="theme-btn" onclick="toggleTheme()">
+      <svg id="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+       <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2" fill="none"/>
+       <g stroke="currentColor" stroke-width="2">
+         <line x1="12" y1="1" x2="12" y2="4"/>
+         <line x1="12" y1="20" x2="12" y2="23"/>
+         <line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/>
+         <line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/>
+         <line x1="1" y1="12" x2="4" y2="12"/>
+         <line x1="20" y1="12" x2="23" y2="12"/>
+         <line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/>
+         <line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/>
+       </g>
+     </svg>
+
+    <svg id="moon" xmlns="http://www.w3.org/2000/svg"
+         viewBox="0 0 24 24"
+         style="display:none">
+      <path fill="currentColor"
+            d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z"/>
+    </svg>
+  </button>
+ </div>
+</div>
+
+<!-- STATS -->
+
+<div class="stats-bar">
+ <div class="stat">
+   <div class="stat-title">Total</div>
+   <div class="stat-value" id="totalCount">—</div>
+ </div>
+ <div class="stat">
+   <div class="stat-title">Non lues</div>
+   <div class="stat-value" id="unreadCount">—</div>
+ </div>
+</div>
+
+<!-- SEARCH -->
+
+<div class="search-bar">
+ <input type="text" placeholder="Rechercher..." id="searchInput">
+</div>
+
+<!-- LIST -->
+
+<div class="notifications-list" id="notificationsList">
+ <div class="empty-state">
+   Aucune notification disponible.
+ </div>
+</div>
+
+<!-- PAGINATION -->
+
+<div class="pagination">
+ <button class="page-btn active">1</button>
+</div>
+
+</div>
+
+<script>
+
+const translations = {
+  fr:{
+    title:"Notifications",
+    total:"Total",
+    unread:"Non lues",
+    search:"Rechercher...",
+    empty:"Aucune notification disponible.",
+    error:"Impossible de charger les notifications."
+  },
+  en:{
+    title:"Notifications",
+    total:"Total",
+    unread:"Unread",
+    search:"Search...",
+    empty:"No notifications available.",
+    error:"Unable to load notifications."
+  }
+};
+
+let notifications = [];
+const itemsPerPage = 5;
+let currentPage = 1;
+
+/* ================= LANGUAGE ================= */
+
+function applyLang(lang){
+  document.documentElement.lang = lang;
+
+  document.querySelector("[data-i18n='title']").textContent =
+    translations[lang].title;
+
+  document.querySelector("#searchInput").placeholder =
+    translations[lang].search;
+
+  document.querySelectorAll(".stat-title")[0].textContent =
+    translations[lang].total;
+
+  document.querySelectorAll(".stat-title")[1].textContent =
+    translations[lang].unread;
+
+  renderNotifications(notifications);
+}
+
+function setLang(lang){
+  localStorage.setItem("lang",lang);
+  applyLang(lang);
+
+  document.getElementById("frBtn").classList.remove("active");
+  document.getElementById("enBtn").classList.remove("active");
+  document.getElementById(lang + "Btn").classList.add("active");
+}
+
+const savedLang = localStorage.getItem("lang") || "fr";
+applyLang(savedLang);
+document.getElementById(savedLang + "Btn").classList.add("active");
+
+/* ================= THEME ================= */
+
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+  localStorage.setItem("theme",
+    document.body.classList.contains("dark")?"dark":"light");
+}
+
+if(localStorage.getItem("theme")==="dark"){
+  document.body.classList.add("dark");
+}
+function goBack(){
+  if(document.referrer){
+    history.back();
+  }else{
+    window.location.href = "/";
+  }
+}
+/* ================= BACKEND ================= */
+
+async function loadNotifications(){
+  try{
+    const res = await fetch("/api/notifications");
+    if(!res.ok) throw new Error();
+
+    const data = await res.json();
+    notifications = Array.isArray(data) ? data : [];
+
+    renderNotifications(notifications);
+    updateStats();
+
+  }catch(e){
+    notifications = [];
+    renderNotifications([]);
+    updateStats();
+  }
+}
+
+/* ================= RENDER ================= */
+function renderNotifications(data){
+  const container = document.getElementById("notificationsList");
+  container.innerHTML = "";
+
+  if(!data || data.length===0){
+    const lang = document.documentElement.lang;
+    container.innerHTML =
+      `<div class="empty-state">${translations[lang].empty}</div>`;
+    document.querySelector(".pagination").innerHTML = "";
+    return;
+  }
+
+  const start = (currentPage - 1) * itemsPerPage;
+  const end = start + itemsPerPage;
+  const paginatedItems = data.slice(start, end);
+
+  paginatedItems.forEach((n)=>{
+    const card = document.createElement("div");
+    card.className="notification-card";
+
+    if(!n.read){
+      card.style.borderLeft="4px solid var(--primary)";
+    }
+
+    card.innerHTML = `
+      <div class="notification-content">
+        <div class="notification-title">${n.title}</div>
+        <div>${n.message}</div>
+        <div class="notification-meta">${n.createdAt}</div>
+      </div>
+    `;
+
+    card.addEventListener("click",()=>{
+      n.read = true;
+      updateStats();
+      renderNotifications(notifications);
+    });
+
+    container.appendChild(card);
+  });
+
+  renderPagination(data.length);
+}
+/* ================= SEARCH ================= */
+
+document.getElementById("searchInput").addEventListener("input", function(){
+  const value = this.value.toLowerCase();
+
+  const filtered = notifications.filter(n =>
+    n.title.toLowerCase().includes(value) ||
+    n.message.toLowerCase().includes(value)
+  );
+
+  currentPage = 1;
+  renderNotifications(filtered);
+});
+
+/* ================= INIT ================= */
+
+loadNotifications();
+
+</script>
+</body>
+</html>

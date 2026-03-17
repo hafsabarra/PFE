@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoopManager</title>
+
+<script>
+(function () {
+  const theme = localStorage.getItem("theme");
+  if (theme === "dark") {
+    document.documentElement.classList.add("dark");
+  }
+})();
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+ --bg:#F0F1F4; --card:#FFFFFF; --text:#1E1E2F; --muted:#6C6F93;
+ --primary:#6D28D9; --primary-soft:#EDE9FE; --border:#E0E3EB;
+}
+
+body.dark,
+html.dark body{
+ --bg:#0F1020;
+ --card:#17182B;
+ --text:#EAEAF0;
+ --muted:#9A9CB8;
+ --primary:#8B5CF6;
+ --primary-soft:#2A2445;
+ --border:#2E314F;
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Inter,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ height:100vh;
+ display:flex;
+}
+
+/* SIDEBAR */
+.sidebar{
+ width:260px;
+ background:var(--card);
+ border-right:1px solid var(--border);
+ padding:26px;
+ display:flex;
+ flex-direction:column;
+}
+
+.logo{font-size:20px;font-weight:700;margin-bottom:32px}
+
+.menu a{
+ display:block;
+ padding:12px 14px;
+ border-radius:12px;
+ font-size:14px;
+ text-decoration:none;
+ color:var(--text);
+ margin-bottom:6px;
+}
+
+.menu a:hover,
+.menu a.active{
+ background:var(--primary-soft);
+ color:var(--primary);
+}
+
+.user-box{
+ margin-top:auto;
+ padding-top:16px;
+ border-top:1px solid var(--border);
+ font-size:13px;
+ color:var(--muted);
+}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column}
+
+/* TOPBAR */
+.topbar{
+ padding:22px 32px;
+ border-bottom:1px solid var(--border);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.actions{display:flex;gap:14px;align-items:center}
+
+/* LANG */
+.lang button{
+ border:none;
+ background:none;
+ font-size:13px;
+ cursor:pointer;
+ color:var(--muted);
+ padding:6px 10px;
+}
+
+.lang button.active{
+ color:var(--text);
+ font-weight:600;
+}
+
+/* THEME BUTTON */
+.theme-btn{
+ width:48px;
+ height:48px;
+ border-radius:16px;
+ border:2px solid #3A3D5C;
+ background:linear-gradient(145deg,#1B1D2E,#121322);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ cursor:pointer;
+ padding:0;
+}
+
+.theme-btn svg{
+ width:22px;
+ height:22px;
+ color:white;
+}
+
+body:not(.dark) .theme-btn{
+ background:linear-gradient(145deg,#ffffff,#e9ecf4);
+ border:2px solid #d6daea;
+}
+
+body:not(.dark) .theme-btn svg{
+ color:#2d2f4a;
+}
+
+/* CONTENT */
+.content{
+ flex:1;
+ padding:32px;
+ display:grid;
+ gap:24px;
+ overflow:auto;
+}
+
+.section{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:18px;
+ padding:22px;
+ box-shadow:0 8px 24px rgba(0,0,0,.06);
+}
+
+body.dark .section{
+ box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+
+.section h3{
+ margin:0 0 16px;
+ font-size:15px;
+ font-weight:600;
+}
+
+/* HEADER */
+.users-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+
+.users-header-left{
+ display:flex;
+ gap:12px;
+ align-items:center;
+}
+
+#searchInput{
+ padding:10px 14px;
+ border-radius:12px;
+ border:1px solid var(--border);
+ background:var(--bg);
+ color:var(--text);
+ font-size:14px;
+ width:260px;
+}
+
+.add-btn{
+ background:var(--primary);
+ color:white;
+ border:none;
+ padding:10px 16px;
+ border-radius:12px;
+ cursor:pointer;
+ font-size:14px;
+}
+
+.add-btn:hover{opacity:.9}
+
+/* TABLE */
+.table{width:100%;border-collapse:collapse}
+
+.table th,
+.table td{
+ padding:12px 10px;
+ border-bottom:1px solid var(--border);
+ font-size:14px;
+ text-align:left;
+}
+
+.table th{
+ color:var(--muted);
+ font-size:12px;
+ text-transform:uppercase;
+}
+
+.role-badge{
+ padding:6px 10px;
+ border-radius:999px;
+ font-size:12px;
+ font-weight:600;
+}
+
+.role-admin{background:#FEE2E2;color:#991B1B}
+.role-user{background:#E0E7FF;color:#3730A3}
+
+/* FOOTER */
+.footer{
+ padding:16px 32px;
+ border-top:1px solid var(--border);
+ font-size:12px;
+ color:var(--muted);
+ display:flex;
+ justify-content:space-between;
+}
+.user-area{
+  margin-top:auto;
+  position:relative;
+}
+
+.user-trigger{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding:14px;
+  border-radius:16px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.user-trigger:hover{
+  background:var(--primary-soft);
+}
+
+.avatar{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:#D97706;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:600;
+}
+
+.user-text{
+  display:flex;
+  flex-direction:column;
+}
+
+.user-name{
+  font-weight:600;
+  font-size:14px;
+}
+
+.user-username{
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* Dropdown */
+
+
+.user-popup{
+  position:absolute;
+
+  bottom:70px;   /* بدل top بـ bottom */
+
+
+  opacity:0;
+  transform:translateY(10px);
+  left:0;
+  width:280px;
+  background:var(--card);
+  border-radius:18px;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+
+  opacity:0;
+
+  pointer-events:none;
+  transition:.2s ease;
+
+  border:1px solid var(--border);
+box-shadow:
+  0 15px 35px rgba(0,0,0,.12),
+  0 40px 80px rgba(0,0,0,.18);
+}
+.user-popup.active{
+  opacity:1;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+
+
+.logout-btn{
+  background:none;
+  border:none;
+  text-align:left;
+  padding:8px 12px;
+  border-radius:12px;
+  font-size:13px;
+  color:#150e3e;
+  cursor:pointer;
+}
+
+.logout-btn:hover{
+  background:rgba(220,38,38,.08);
+}
+.user-arrow{
+  margin-left:auto;
+  font-size:18px;
+  color:var(--muted);
+  transition:.2s;
+}
+
+.user-card:hover .user-arrow{
+  transform:translateX(4px);
+  color:var(--primary);
+}
+.popup-header{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding:10px;
+}
+
+.popup-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px;
+  border-radius:12px;
+  text-decoration:none;
+  color:var(--text);
+  font-size:14px;
+  transition:.15s;
+}
+
+.popup-item:hover{
+  background:var(--primary-soft);
+}
+
+.popup-item svg,
+.logout-btn svg{
+  width:18px;
+  height:18px;
+}
+
+.divider{
+  height:1px;
+  background:var(--border);
+  margin:8px 0;
+}
+.avatar.large{
+  width:44px;
+  height:44px;
+  font-size:15px;
+}
+/* ===== PROFILE MODAL ===== */
+
+.profile-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.45);
+  backdrop-filter:blur(6px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transition:.3s ease;
+  z-index:1000;
+}
+
+.profile-overlay.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.profile-modal{
+  width:420px;
+  background:var(--card);
+  border-radius:24px;
+  padding:32px;
+  box-shadow:0 40px 100px rgba(0,0,0,.25);
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  transform:translateY(20px);
+  transition:.3s ease;
+}
+
+.profile-overlay.active .profile-modal{
+  transform:translateY(0);
+}
+
+/* Avatar */
+.avatar-wrapper{
+  display:flex;
+  justify-content:center;
+  position:relative;
+  margin-bottom:10px;
+}
+
+.avatar.big{
+  width:90px;
+  height:90px;
+  font-size:28px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#6D28D9,#8B5CF6);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:600;
+}
+
+.camera-btn{
+  position:absolute;
+  bottom:0;
+  right:140px;
+  background:white;
+  border-radius:50%;
+  padding:6px;
+  font-size:14px;
+  box-shadow:0 5px 15px rgba(0,0,0,.2);
+  cursor:pointer;
+}
+
+/* Form */
+.form-group{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.form-group input{
+  padding:12px 14px;
+  border-radius:14px;
+  border:1px solid var(--border);
+  background:var(--bg);
+  color:var(--text);
+  font-size:14px;
+}
+
+.form-group input:focus{
+  border-color:var(--primary);
+  outline:none;
+  box-shadow:0 0 0 3px var(--primary-soft);
+}
+
+/* Buttons */
+.buttons{
+  display:flex;
+  justify-content:flex-end;
+  gap:12px;
+  margin-top:10px;
+}
+
+.btn-cancel{
+  background:transparent;
+  border:1px solid var(--border);
+  padding:10px 18px;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+.btn-save{
+  background:var(--primary);
+  color:white;
+  border:none;
+  padding:10px 18px;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+.btn-save:hover{
+  opacity:.9;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+ <div class="logo">CoopManager</div>
+ <div class="menu">
+  <a href="2.html" data-i18n="dashboard"></a>
+  <a href="3.html" data-i18n="members"></a>
+  <a href="4.html" data-i18n="finance"></a>
+  <a href="5.html" data-i18n="stock"></a>
+  <a href="6.html" data-i18n="reports"></a>
+  <a href="7.html" class="active" data-i18n="users"></a>
+ </div>
+<div class="user-area">
+
+  <div class="user-trigger" id="userTrigger">
+    
+    <div class="avatar">HB</div>
+    <div class="user-text">
+      <div class="user-name">Hafsa Barra</div>
+      <div class="user-username">@hafsabarra7</div>
+    </div>
+  </div>
+
+  <div class="user-popup" id="userPopup">
+
+    <div class="popup-header">
+      <div class="avatar large">HB</div>
+      <div>
+        <div class="popup-name">Hafsa Barra</div>
+        <div class="popup-username">@hafsabarra7</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+<a href="#" class="popup-item" onclick="openProfile()">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2" fill="none"/>
+        <path d="M4 20c2-4 14-4 16 0" stroke="currentColor" stroke-width="2" fill="none"/>
+      </svg>
+      Profile
+    </a>
+
+<a href="settings.html" class="popup-item">
+  <svg viewBox="0 0 24 24">
+    <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"
+      stroke="currentColor" stroke-width="1.8" fill="none"/>
+    <path d="M19.4 15a1 1 0 0 0 .2 1.1l.1.1
+             a2 2 0 1 1-2.8 2.8l-.1-.1
+             a1 1 0 0 0-1.1-.2
+             1 1 0 0 0-.6.9V21
+             a2 2 0 1 1-4 0v-.2
+             a1 1 0 0 0-.6-.9
+             1 1 0 0 0-1.1.2l-.1.1
+             a2 2 0 1 1-2.8-2.8l.1-.1
+             a1 1 0 0 0 .2-1.1
+             1 1 0 0 0-.9-.6H3
+             a2 2 0 1 1 0-4h.2
+             a1 1 0 0 0 .9-.6
+             1 1 0 0 0-.2-1.1l-.1-.1
+             a2 2 0 1 1 2.8-2.8l.1.1
+             a1 1 0 0 0 1.1.2H8
+             a1 1 0 0 0 .6-.9V3
+             a2 2 0 1 1 4 0v.2
+             a1 1 0 0 0 .6.9
+             1 1 0 0 0 1.1-.2l.1-.1
+             a2 2 0 1 1 2.8 2.8l-.1.1
+             a1 1 0 0 0-.2 1.1V8
+             c0 .4.2.7.6.9.2.1.4.1.6.1H21
+             a2 2 0 1 1 0 4h-.2
+             c-.4 0-.7.2-.9.6z"
+      stroke="currentColor" stroke-width="1.8" fill="none"/>
+  </svg>
+  Settings
+</a>
+<a href="security.html" class="popup-item">
+  <svg viewBox="0 0 24 24">
+    <rect x="4" y="10" width="16" height="10" rx="3"
+          stroke="currentColor" stroke-width="2" fill="none"/>
+    <path d="M8 10V7a4 4 0 0 1 8 0v3"
+          stroke="currentColor" stroke-width="2" fill="none"/>
+  </svg>
+  Security
+</a>
+
+<a href="NOTIFICATIONS.HTML" class="popup-item">
+  <svg viewBox="0 0 24 24">
+    <path d="M6 17h12"
+          stroke="currentColor" stroke-width="2" fill="none"/>
+    <path d="M8 17V11a4 4 0 0 1 8 0v6"
+          stroke="currentColor" stroke-width="2" fill="none"/>
+    <path d="M10 20a2 2 0 0 0 4 0"
+          stroke="currentColor" stroke-width="2" fill="none"/>
+  </svg>
+  Notifications
+</a>
+
+    <div class="divider"></div>
+
+    <button class="logout-btn">
+      <svg viewBox="0 0 24 24">
+        <path d="M16 17l5-5-5-5M21 12H9M13 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1" stroke="currentColor" stroke-width="2" fill="none"/>
+      </svg>
+      Log out
+    </button>
+
+  </div>
+
+</div>
+</div>
+
+<div class="main">
+ <div class="topbar">
+  <h2 data-i18n="users"></h2>
+  <div class="actions">
+   <div class="lang">
+    <button id="frBtn" onclick="setLang('fr')">Français</button>
+    <button id="enBtn" onclick="setLang('en')">English</button>
+   </div>
+  <button class="theme-btn" onclick="toggleTheme()">
+     <svg id="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+       <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2" fill="none"/>
+       <g stroke="currentColor" stroke-width="2">
+         <line x1="12" y1="1" x2="12" y2="4"/>
+         <line x1="12" y1="20" x2="12" y2="23"/>
+         <line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/>
+         <line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/>
+         <line x1="1" y1="12" x2="4" y2="12"/>
+         <line x1="20" y1="12" x2="23" y2="12"/>
+         <line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/>
+         <line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/>
+       </g>
+     </svg>
+
+     <svg id="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="display:none">
+       <path fill="currentColor" d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z"/>
+     </svg>
+   </button>
+  </div>
+ </div>
+
+ <div class="content">
+  
+  <div class="section">
+   <div class="users-header">
+    <div class="users-header-left">
+     <h3 data-i18n="users"></h3>
+     <input id="searchInput" placeholder="🔍 Search user">
+    </div>
+    <button class="add-btn">+ Add User</button>
+   </div>
+
+   <table class="table">
+    <thead>
+     <tr>
+      <th>ID</th>
+      <th data-i18n="name"></th>
+      <th data-i18n="email"></th>
+      <th data-i18n="role"></th>
+      <th data-i18n="status"></th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <td>1</td>
+      <td>Admin</td>
+      <td>admin@site.com</td>
+      <td><span class="role-badge role-admin">Admin</span></td>
+      <td>Active</td>
+     </tr>
+     <tr>
+      <td>2</td>
+      <td>User One</td>
+      <td>user@site.com</td>
+      <td><span class="role-badge role-user">User</span></td>
+      <td>Active</td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+
+ <div class="footer">
+  <span>© 2026 CoopManager</span>
+  <span data-i18n="rights"></span>
+ </div>
+</div>
+<div class="profile-overlay" id="profileOverlay">
+
+  <div class="profile-modal">
+
+    <h2>Modifier le profil</h2>
+
+    <div class="avatar-wrapper">
+      <div class="avatar big">HB</div>
+      <div class="camera-btn">📷</div>
+    </div>
+
+    <div class="form-group">
+      <label>Nom d'affichage</label>
+ <input type="text" id="modalDisplayName">
+
+    </div>
+
+    <div class="form-group">
+      <label>Nom d'utilisateur</label>
+<input type="text" id="modalUsername">
+    </div>
+
+    <div class="buttons">
+      <button class="btn-cancel" onclick="closeProfile()">Annuler</button>
+      <button class="btn-save">Enregistrer</button>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="theme.js"></script>
+<script src="ai.js"></script>
+
+
+<script >
+const i18n={
+ fr:{dashboard:"Tableau de bord",members:"Membres",finance:"Finances",stock:"Stock",
+ reports:"Rapports",users:"Utilisateurs",role:"Utilisateur",rights:"Tous droits réservés"},
+ en:{dashboard:"Dashboard",members:"Members",finance:"Finance",stock:"Stock",
+ reports:"Reports",users:"Users",role:"User",rights:"All rights reserved"}
+};
+
+function setLang(lang){
+ localStorage.setItem("lang",lang);
+ applyLang(lang);
+   if (typeof updateAILanguage === "function") {
+    updateAILanguage();
+  }
+}
+
+function applyLang(lang){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  el.textContent=i18n[lang][el.dataset.i18n];
+ });
+ frBtn.classList.toggle("active",lang==="fr");
+ enBtn.classList.toggle("active",lang==="en");
+}
+
+applyLang(localStorage.getItem("lang")||"fr");
+const trigger = document.getElementById("userTrigger");
+const popup = document.getElementById("userPopup");
+
+if(trigger && popup){
+  trigger.addEventListener("click",(e)=>{
+    e.stopPropagation();
+    popup.classList.toggle("active");
+  });
+
+  document.addEventListener("click",()=>{
+    popup.classList.remove("active");
+  });
+}
+// ===== Load Profile Data from LocalStorage =====
+window.addEventListener("load", function(){
+
+  const savedData = localStorage.getItem("profileData");
+
+  if(savedData){
+    const profile = JSON.parse(savedData);
+
+    const nameEl = document.querySelector(".user-name");
+    const usernameEl = document.querySelector(".user-username");
+    const avatarEl = document.querySelector(".user-trigger .avatar");
+
+    if(nameEl) nameEl.textContent = profile.displayName;
+    if(usernameEl) usernameEl.textContent = "@" + profile.username;
+
+    if(avatarEl){
+      const names = profile.displayName.split(" ");
+      let initials = "";
+      names.forEach(n=>{
+        if(n.length > 0){
+          initials += n[0].toUpperCase();
+        }
+      });
+      avatarEl.textContent = initials.slice(0,2);
+    }
+  }
+
+});
+// ===== Save From Modal =====
+const saveBtn = document.querySelector(".btn-save");
+
+if(saveBtn){
+  saveBtn.addEventListener("click", function(){
+
+    const displayName = document.getElementById("modalDisplayName").value;
+    const username = document.getElementById("modalUsername").value;
+
+    const data = {
+      displayName,
+      username
+    };
+     
+
+    localStorage.setItem("profileData", JSON.stringify(data));
+
+    // Update sidebar instantly
+    document.querySelector(".user-name").textContent = displayName;
+    document.querySelector(".user-username").textContent = "@" + username;
+
+    // Update avatar initials
+    const avatarEl = document.querySelector(".user-trigger .avatar");
+    const names = displayName.split(" ");
+    let initials = "";
+    names.forEach(n=>{
+      if(n.length > 0){
+        initials += n[0].toUpperCase();
+      }
+    });
+    avatarEl.textContent = initials.slice(0,2);
+
+    closeProfile();
+  });
+}
+
+
+function openProfile(){
+  popup.classList.remove("active");
+  document.getElementById("profileOverlay").classList.add("active");
+}
+
+function closeProfile(){
+  document.getElementById("profileOverlay").classList.remove("active");
+}
+</script>
+
+
+
+</body>
+</html>
