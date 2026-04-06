@@ -553,5 +553,93 @@ function goBack(){
 }
 </script>
 
+<script>
+// Settings API Integration
+
+// Check authentication
+window.addEventListener('DOMContentLoaded', async function() {
+  const token = localStorage.getItem('token');
+  if (!token) {
+    window.location.href = '1.html';
+    return;
+  }
+  
+  await loadSettings();
+});
+
+async function loadSettings() {
+  try {
+    const token = localStorage.getItem('token');
+    const response = await fetch('/api/settings', {
+      headers: {
+        'Authorization': 'Bearer ' + token
+      }
+    });
+    
+    if (response.ok) {
+      const settings = await response.json();
+      
+      // Populate form fields
+      if (settings.defaultRole) document.getElementById('defaultRole').value = settings.defaultRole;
+      if (settings.sessionDuration) document.getElementById('sessionDuration').value = settings.sessionDuration;
+      if (settings.autoMemberId) document.getElementById('autoMemberId').value = settings.autoMemberId;
+      if (settings.cinFormat) document.getElementById('cinFormat').value = settings.cinFormat;
+      if (settings.defaultContribution) document.getElementById('defaultContribution').value = settings.defaultContribution;
+      if (settings.contributionType) document.getElementById('contributionType').value = settings.contributionType;
+      if (settings.stockThreshold) document.getElementById('stockThreshold').value = settings.stockThreshold;
+      if (settings.defaultUnit) document.getElementById('defaultUnit').value = settings.defaultUnit;
+      if (settings.defaultIncomeCategory) document.getElementById('defaultIncomeCategory').value = settings.defaultIncomeCategory;
+      if (settings.defaultExpenseCategory) document.getElementById('defaultExpenseCategory').value = settings.defaultExpenseCategory;
+      if (settings.reportFormat) document.getElementById('reportFormat').value = settings.reportFormat;
+      if (settings.includeDate) document.getElementById('includeDate').value = settings.includeDate;
+    }
+  } catch (error) {
+    console.error('Error loading settings:', error);
+  }
+}
+
+// Save settings
+const saveBtn = document.querySelector('.btn-save');
+if (saveBtn) {
+  saveBtn.addEventListener('click', async function() {
+    const settings = {
+      defaultRole: document.getElementById('defaultRole').value,
+      sessionDuration: document.getElementById('sessionDuration').value,
+      autoMemberId: document.getElementById('autoMemberId').value,
+      cinFormat: document.getElementById('cinFormat').value,
+      defaultContribution: document.getElementById('defaultContribution').value,
+      contributionType: document.getElementById('contributionType').value,
+      stockThreshold: document.getElementById('stockThreshold').value,
+      defaultUnit: document.getElementById('defaultUnit').value,
+      defaultIncomeCategory: document.getElementById('defaultIncomeCategory').value,
+      defaultExpenseCategory: document.getElementById('defaultExpenseCategory').value,
+      reportFormat: document.getElementById('reportFormat').value,
+      includeDate: document.getElementById('includeDate').value
+    };
+    
+    try {
+      const token = localStorage.getItem('token');
+      const response = await fetch('/api/settings', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + token
+        },
+        body: JSON.stringify(settings)
+      });
+      
+      if (response.ok) {
+        const statusText = document.getElementById('statusText');
+        if (statusText) {
+          statusText.innerText = translations[document.documentElement.lang].lastUpdate + ' : ' + new Date().toLocaleString();
+        }
+      }
+    } catch (error) {
+      console.error('Error saving settings:', error);
+    }
+  });
+}
+</script>
+
 </body>
 </html>

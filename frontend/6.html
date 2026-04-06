@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CoopManager</title>
-
 <script>
 (function () {
   const theme = localStorage.getItem("theme");
@@ -22,7 +21,6 @@
  --bg:#F0F1F4; --card:#FFFFFF; --text:#1E1E2F; --muted:#6C6F93;
  --primary:#6D28D9; --primary-soft:#EDE9FE; --border:#E0E3EB;
 }
-
 body.dark,
 html.dark body{
  --bg:#0F1020;
@@ -35,82 +33,25 @@ html.dark body{
 }
 
 *{box-sizing:border-box}
-
-body{
- margin:0;
- font-family:Inter,sans-serif;
- background:var(--bg);
- color:var(--text);
- height:100vh;
- display:flex;
-}
+body{margin:0;font-family:Inter,sans-serif;background:var(--bg);color:var(--text);display:flex;height:100vh}
 
 /* SIDEBAR */
-.sidebar{
- width:260px;
- background:var(--card);
- border-right:1px solid var(--border);
- padding:26px;
- display:flex;
- flex-direction:column;
-}
-
+.sidebar{width:260px;background:var(--card);border-right:1px solid var(--border);padding:26px;display:flex;flex-direction:column}
 .logo{font-size:20px;font-weight:700;margin-bottom:32px}
-
-.menu a{
- display:block;
- padding:12px 14px;
- border-radius:12px;
- font-size:14px;
- text-decoration:none;
- color:var(--text);
- margin-bottom:6px;
-}
-
-.menu a:hover,
-.menu a.active{
- background:var(--primary-soft);
- color:var(--primary);
-}
-
-.user-box{
- margin-top:auto;
- padding-top:16px;
- border-top:1px solid var(--border);
- font-size:13px;
- color:var(--muted);
-}
+.menu a{display:block;padding:12px 14px;border-radius:12px;font-size:14px;text-decoration:none;color:var(--text);margin-bottom:6px}
+.menu a:hover,.menu a.active{background:var(--primary-soft);color:var(--primary)}
+.user-box{margin-top:auto;padding-top:16px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}
 
 /* MAIN */
 .main{flex:1;display:flex;flex-direction:column}
 
 /* TOPBAR */
-.topbar{
- padding:22px 32px;
- border-bottom:1px solid var(--border);
- display:flex;
- justify-content:space-between;
- align-items:center;
-}
-
+.topbar{padding:22px 32px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
 .actions{display:flex;gap:14px;align-items:center}
+.lang button{border:none;background:none;font-size:13px;cursor:pointer;color:var(--muted);padding:6px 10px}
+.lang button.active{color:var(--text);font-weight:600}
 
-/* LANG */
-.lang button{
- border:none;
- background:none;
- font-size:13px;
- cursor:pointer;
- color:var(--muted);
- padding:6px 10px;
-}
-
-.lang button.active{
- color:var(--text);
- font-weight:600;
-}
-
-/* THEME BUTTON */
+/* THEME BUTTON (MOON/SUN STYLE) */
 .theme-btn{
  width:48px;
  height:48px;
@@ -121,7 +62,12 @@ body{
  align-items:center;
  justify-content:center;
  cursor:pointer;
+ transition:.3s;
  padding:0;
+}
+.theme-btn:hover{
+ box-shadow: 0 12px 35px rgba(109,40,217,.55);
+ transform: translateY(-1px);
 }
 
 .theme-btn svg{
@@ -129,116 +75,202 @@ body{
  height:22px;
  color:white;
 }
-
 body:not(.dark) .theme-btn{
  background:linear-gradient(145deg,#ffffff,#e9ecf4);
  border:2px solid #d6daea;
 }
-
 body:not(.dark) .theme-btn svg{
  color:#2d2f4a;
 }
 
+
 /* CONTENT */
-.content{
- flex:1;
- padding:32px;
- display:grid;
- gap:24px;
- overflow:auto;
+.content{flex:1;padding:32px;display:grid;gap:24px;overflow:auto}
+.section{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+body.dark .section{box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.section h3{
+ margin:0 0 18px;
+ font-size:14px;
+ font-weight:700;
+ letter-spacing:.4px;
+ text-transform:uppercase;
+ display:flex;
+ align-items:center;
+ gap:10px;
 }
 
-.section{
+.section h3::before{
+ content:"";
+ width:4px;
+ height:14px;
+ background:var(--primary);
+ border-radius:4px;
+}
+
+
+/* KPI CARDS */
+.kpi{
  background:var(--card);
  border:1px solid var(--border);
- border-radius:18px;
- padding:22px;
- box-shadow:0 8px 24px rgba(0,0,0,.06);
+ padding:18px;
+ border-radius:16px;
+ transition:.25s;
 }
 
-body.dark .section{
- box-shadow:0 8px 24px rgba(0,0,0,.35);
+.kpi:hover{
+ transform:translateY(-4px);
+ box-shadow:0 8px 22px rgba(0,0,0,.08);
 }
 
-.section h3{
- margin:0 0 16px;
- font-size:15px;
- font-weight:600;
+.kpi span{
+ font-size:12px;
+ color:var(--muted);
+ text-transform:uppercase;
+ letter-spacing:.5px;
 }
 
-/* HEADER */
-.users-header{
- display:flex;
- justify-content:space-between;
- align-items:center;
- flex-wrap:wrap;
- gap:12px;
+.kpi strong{
+ display:block;
+ font-size:22px;
+ margin-top:6px;
+}
+.kpis{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:18px;
 }
 
-.users-header-left{
- display:flex;
- gap:12px;
- align-items:center;
-}
 
-#searchInput{
- padding:10px 14px;
- border-radius:12px;
- border:1px solid var(--border);
- background:var(--bg);
- color:var(--text);
- font-size:14px;
- width:260px;
+/* FILTER BAR */
+.filters{display:flex;gap:12px;flex-wrap:wrap}
+.filters input,.filters select{
+ padding:10px 12px;border-radius:10px;border:1px solid var(--border);
+ background:var(--bg);color:var(--text);font-size:13px
 }
-
-.add-btn{
- background:var(--primary);
- color:white;
- border:none;
- padding:10px 16px;
- border-radius:12px;
- cursor:pointer;
- font-size:14px;
+.filters button{
+ background:var(--primary);color:#fff;border:none;
+ padding:10px 18px;border-radius:10px;font-weight:600;cursor:pointer
 }
-
-.add-btn:hover{opacity:.9}
 
 /* TABLE */
 .table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:12px 10px;border-bottom:1px solid var(--border);font-size:14px;text-align:left}
+.table th{color:var(--muted);font-size:12px;text-transform:uppercase}
 
-.table th,
-.table td{
- padding:12px 10px;
- border-bottom:1px solid var(--border);
- font-size:14px;
- text-align:left;
+.table tbody tr:hover{
+ background:var(--primary-soft);
 }
-
-.table th{
- color:var(--muted);
- font-size:12px;
- text-transform:uppercase;
-}
-
-.role-badge{
+.status-badge{
  padding:6px 10px;
  border-radius:999px;
  font-size:12px;
  font-weight:600;
+ display:inline-block;
 }
 
-.role-admin{background:#FEE2E2;color:#991B1B}
-.role-user{background:#E0E7FF;color:#3730A3}
+.status-generated{background:#D1FAE5;color:#065F46;}
+.status-pending{background:#FEF3C7;color:#92400E;}
+.status-failed{background:#FECACA;color:#7F1D1D;}
+
+
+/* EMPTY */
+.empty-state{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty-icon{font-size:38px;margin-bottom:10px}
+.empty-title{font-weight:600;color:var(--text)}
 
 /* FOOTER */
-.footer{
- padding:16px 32px;
- border-top:1px solid var(--border);
- font-size:12px;
- color:var(--muted);
+.footer{padding:16px 32px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+.filters-pro{
  display:flex;
- justify-content:space-between;
+ gap:22px;
+ align-items:flex-end;
+ flex-wrap:wrap;
+ padding:18px;
+ background:var(--bg);
+ border:1px solid var(--border);
+ border-radius:14px;
+ box-shadow:0 4px 14px rgba(0,0,0,.05);
+
 }
+
+.filter-group{
+ display:flex;
+ flex-direction:column;
+ gap:6px;
+ min-width:160px;
+}
+
+.filter-group label{
+ font-size:11px;
+ text-transform:uppercase;
+ letter-spacing:.5px;
+ color:var(--muted);
+ font-weight:600;
+}
+
+.filter-group input,
+.filter-group select{
+ padding:10px 12px;
+ border-radius:10px;
+ border:1px solid var(--border);
+ background:var(--card);
+ color:var(--text);
+ font-size:13px;
+}
+
+.filter-group input:focus,
+.filter-group select:focus{
+ outline:none;
+ border-color:var(--primary);
+ box-shadow:0 0 0 3px var(--primary-soft);
+}
+
+.btn-generate{
+ background:var(--primary);
+ color:white;
+ border:none;
+ padding:12px 22px;
+ border-radius:12px;
+ font-weight:600;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.btn-generate:hover{
+ transform:translateY(-2px);
+ box-shadow:0 6px 16px rgba(0,0,0,.15);
+}
+.filter-group input[type="date"]{
+ font-weight:500;
+}
+
+.filter-group input[type="date"]::-webkit-calendar-picker-indicator{
+ cursor:pointer;
+ opacity:.7;
+}
+.table tbody tr{
+ cursor:pointer;
+ transition:.15s;
+}
+.table-actions{
+ display:flex;
+ gap:8px;
+}
+
+.action-btn{
+ padding:6px 10px;
+ border-radius:8px;
+ font-size:12px;
+ font-weight:600;
+ border:none;
+ cursor:pointer;
+ position: relative;
+ z-index: 2;
+}
+
+
+.btn-view{background:var(--primary-soft);color:var(--primary);}
+.btn-pdf{background:#E0E7FF;color:#3730A3;}
 .user-area{
   margin-top:auto;
   position:relative;
@@ -508,7 +540,6 @@ box-shadow:
   opacity:.9;
 }
 
-
 </style>
 </head>
 
@@ -521,8 +552,8 @@ box-shadow:
   <a href="3.html" data-i18n="members"></a>
   <a href="4.html" data-i18n="finance"></a>
   <a href="5.html" data-i18n="stock"></a>
-  <a href="6.html" data-i18n="reports"></a>
-  <a href="7.html" class="active" data-i18n="users"></a>
+  <a href="6.html" class="active" data-i18n="reports"></a>
+  <a href="7.html" data-i18n="users"></a>
  </div>
 <div class="user-area">
 
@@ -546,6 +577,7 @@ box-shadow:
     </div>
 
     <div class="divider"></div>
+
 <a href="#" class="popup-item" onclick="openProfile()">
       <svg viewBox="0 0 24 24">
         <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2" fill="none"/>
@@ -624,13 +656,13 @@ box-shadow:
 
 <div class="main">
  <div class="topbar">
-  <h2 data-i18n="users"></h2>
+  <h2 data-i18n="reports"></h2>
   <div class="actions">
    <div class="lang">
     <button id="frBtn" onclick="setLang('fr')">Français</button>
     <button id="enBtn" onclick="setLang('en')">English</button>
    </div>
-  <button class="theme-btn" onclick="toggleTheme()">
+    <button class="theme-btn" onclick="toggleTheme()">
      <svg id="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
        <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2" fill="none"/>
        <g stroke="currentColor" stroke-width="2">
@@ -653,50 +685,89 @@ box-shadow:
  </div>
 
  <div class="content">
-  
+
   <div class="section">
-   <div class="users-header">
-    <div class="users-header-left">
-     <h3 data-i18n="users"></h3>
-     <input id="searchInput" placeholder="🔍 Search user">
-    </div>
-    <button class="add-btn">+ Add User</button>
+   <h3 data-i18n="reportsOverview"></h3>
+   <div class="kpis">
+    <div class="kpi"><span data-i18n="totalReports"></span><strong>—</strong></div>
+    <div class="kpi"><span data-i18n="generatedThisMonth"></span><strong>—</strong></div>
+    <div class="kpi"><span data-i18n="lastGenerated"></span><strong>—</strong></div>
    </div>
+  </div>
+
+<div class="section">
+  <h3 data-i18n="filters"></h3>
+
+  <div class="filters-pro">
+    <div class="filter-group">
+      <label data-i18n="from"></label>
+      <input type="date">
+    </div>
+
+    <div class="filter-group">
+      <label data-i18n="to"></label>
+      <input type="date">
+    </div>
+
+    <div class="filter-group">
+      <label data-i18n="reportType"></label>
+      <select>
+        <option>—</option>
+      </select>
+    </div>
+<button class="btn-generate" id="generateBtn" data-i18n="generate"></button>
+
+  </div>
+</div>
+
+
+  <div class="section">
+   <h3>
+  <span data-i18n="reportHistory"></span>
+  <span id="reportCount" style="color:var(--muted);font-size:12px;margin-left:6px">(0)</span>
+</h3>
+
+   <div class="filters" style="margin-bottom:14px">
+  <input
+    type="text"
+    placeholder="🔍 Search..."
+    data-i18n-placeholder="searchReports"
+  >
+</div>
 
    <table class="table">
     <thead>
      <tr>
-      <th>ID</th>
-      <th data-i18n="name"></th>
-      <th data-i18n="email"></th>
-      <th data-i18n="role"></th>
+      <th data-i18n="date"></th>
+      <th data-i18n="type"></th>
+      <th data-i18n="createdBy"></th>
       <th data-i18n="status"></th>
+      <th data-i18n="actions"></th>
+
      </tr>
     </thead>
     <tbody>
      <tr>
-      <td>1</td>
-      <td>Admin</td>
-      <td>admin@site.com</td>
-      <td><span class="role-badge role-admin">Admin</span></td>
-      <td>Active</td>
-     </tr>
-     <tr>
-      <td>2</td>
-      <td>User One</td>
-      <td>user@site.com</td>
-      <td><span class="role-badge role-user">User</span></td>
-      <td>Active</td>
+      <td colspan="5">
+       <div class="empty-state">
+        <div class="empty-icon">🗂️</div>
+
+        <div class="empty-title" data-i18n="noReports"></div>
+       </div>
+      </td>
      </tr>
     </tbody>
    </table>
   </div>
+
  </div>
 
  <div class="footer">
   <span>© 2026 CoopManager</span>
   <span data-i18n="rights"></span>
  </div>
+</div>
+
 </div>
 <div class="profile-overlay" id="profileOverlay">
 
@@ -732,33 +803,112 @@ box-shadow:
 <script src="theme.js"></script>
 <script src="ai.js"></script>
 
-
 <script >
 const i18n={
- fr:{dashboard:"Tableau de bord",members:"Membres",finance:"Finances",stock:"Stock",
- reports:"Rapports",users:"Utilisateurs",role:"Utilisateur",rights:"Tous droits réservés"},
- en:{dashboard:"Dashboard",members:"Members",finance:"Finance",stock:"Stock",
- reports:"Reports",users:"Users",role:"User",rights:"All rights reserved"}
+ fr:{
+  dashboard:"Tableau de bord",members:"Membres",finance:"Finances",stock:"Stock",reports:"Rapports",users:"Utilisateurs",
+  role:"Utilisateur",rights:"Tous droits réservés",
+  reportsOverview:"Aperçu des rapports",totalReports:"Rapports totaux",generatedThisMonth:"Générés ce mois",
+  lastGenerated:"Dernier rapport",filters:"Filtres",reportType:"Type de rapport",generate:"Générer",
+  reportHistory:"Historique des rapports",date:"Date",type:"Type",createdBy:"Créé par",status:"Statut",
+  actions:"Actions",view:"Voir",download:"Télécharger",generated:"Généré",pending:"En attente",failed:"Échoué",
+  noReports:"Aucun rapport généré",from:"De",to:"À",searchReports:"Rechercher un rapport"
+
+ },
+ en:{
+  dashboard:"Dashboard",members:"Members",finance:"Finance",stock:"Stock",reports:"Reports",users:"Users",
+  role:"User",rights:"All rights reserved",
+  reportsOverview:"Reports overview",totalReports:"Total reports",generatedThisMonth:"Generated this month",
+  lastGenerated:"Last generated",filters:"Filters",reportType:"Report type",generate:"Generate",
+  reportHistory:"Report history",date:"Date",type:"Type",createdBy:"Created by",status:"Status",
+  noReports:"No reports generated",from:"From",to:"To",actions:"Actions",view:"View",download:"Download",
+generated:"Generated",pending:"Pending",failed:"Failed",searchReports:"Search report"
+
+
+ }
 };
 
-function setLang(lang){
- localStorage.setItem("lang",lang);
- applyLang(lang);
+function setLang(l){
+ localStorage.setItem("lang",l);
+ applyLang(l);
    if (typeof updateAILanguage === "function") {
     updateAILanguage();
   }
 }
 
-function applyLang(lang){
- document.documentElement.lang=lang;
- document.querySelectorAll("[data-i18n]").forEach(el=>{
-  el.textContent=i18n[lang][el.dataset.i18n];
- });
- frBtn.classList.toggle("active",lang==="fr");
- enBtn.classList.toggle("active",lang==="en");
+function applyLang(l){
+ document.querySelectorAll("[data-i18n]").forEach(
+   e => e.textContent = i18n[l][e.dataset.i18n]
+ );
+
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(
+   e => e.placeholder = i18n[l][e.dataset.i18nPlaceholder]
+ );
+
+ frBtn.classList.toggle("active",l==="fr");
+ enBtn.classList.toggle("active",l==="en");
 }
 
-applyLang(localStorage.getItem("lang")||"fr");
+
+
+document.addEventListener("DOMContentLoaded",()=>{
+
+ applyLang(localStorage.getItem("lang")||"fr");
+ function updateReportCount(){
+  const rows = document.querySelectorAll(".table tbody tr");
+  let count = 0;
+
+  rows.forEach(row=>{
+    if(!row.querySelector(".empty-state")){
+      if(row.style.display !== "none"){
+        count++;
+      }
+    }
+  });
+
+document.getElementById("reportCount").textContent = "(" + count + ")";
+}
+
+updateReportCount();
+
+ /* 🔍 SEARCH LOGIC */
+const searchInput = document.querySelector(
+  'input[data-i18n-placeholder="searchReports"]'
+);
+
+searchInput.addEventListener("keyup", () => {
+  const value = searchInput.value.toLowerCase();
+  const rows = document.querySelectorAll(".table tbody tr");
+
+  rows.forEach(row => {
+    if (row.querySelector(".empty-state")) return;
+
+    const text = row.textContent.toLowerCase();
+    row.style.display = text.includes(value) ? "" : "none";
+  });
+});
+updateReportCount();
+
+
+ document.querySelectorAll(".table tbody tr").forEach(row=>{
+  if(row.querySelector(".empty-state")) return;
+  row.addEventListener("click",()=>{
+    alert("Open report details");
+  });
+ });
+
+ const btn = document.getElementById("generateBtn");
+ btn.addEventListener("click", ()=>{
+   btn.textContent = "⏳";
+   btn.disabled = true;
+
+   setTimeout(()=>{
+     btn.disabled = false;
+     applyLang(localStorage.getItem("lang")||"fr");
+   },1500);
+ });
+
+});
 const trigger = document.getElementById("userTrigger");
 const popup = document.getElementById("userPopup");
 
@@ -844,6 +994,88 @@ function openProfile(){
 
 function closeProfile(){
   document.getElementById("profileOverlay").classList.remove("active");
+}
+
+</script>
+
+<script>
+// Reports API Integration
+
+// Check authentication
+window.addEventListener('DOMContentLoaded', async function() {
+  const token = localStorage.getItem('token');
+  if (!token) {
+    window.location.href = '1.html';
+    return;
+  }
+  
+  await loadReportsData();
+  await loadUserInfo();
+});
+
+async function loadReportsData() {
+  try {
+    const token = localStorage.getItem('token');
+    const response = await fetch('/api/reports/summary', {
+      headers: {
+        'Authorization': 'Bearer ' + token
+      }
+    });
+    
+    if (response.ok) {
+      const data = await response.json();
+      
+      // Update KPI cards
+      const kpiCards = document.querySelectorAll('.kpi strong');
+      if (kpiCards.length >= 4) {
+        kpiCards[0].textContent = data.totalMembers || 0;
+        kpiCards[1].textContent = (data.totalIncome || 0).toLocaleString() + ' MAD';
+        kpiCards[2].textContent = (data.totalExpense || 0).toLocaleString() + ' MAD';
+        kpiCards[3].textContent = (data.balance || 0).toLocaleString() + ' MAD';
+      }
+    }
+  } catch (error) {
+    console.error('Error loading reports data:', error);
+  }
+}
+
+async function loadUserInfo() {
+  try {
+    const token = localStorage.getItem('token');
+    const response = await fetch('/api/auth/me', {
+      headers: {
+        'Authorization': 'Bearer ' + token
+      }
+    });
+    
+    if (response.ok) {
+      const data = await response.json();
+      const user = data.user;
+      
+      const nameEl = document.querySelector('.user-name');
+      const usernameEl = document.querySelector('.user-username');
+      const avatarEl = document.querySelector('.user-trigger .avatar');
+      
+      if (nameEl) nameEl.textContent = user.name;
+      if (usernameEl) usernameEl.textContent = '@' + (user.email.split('@')[0]);
+      if (avatarEl) {
+        const names = user.name.split(' ');
+        let initials = '';
+        names.forEach(n => {
+          if (n.length > 0) initials += n[0].toUpperCase();
+        });
+        avatarEl.textContent = initials.slice(0, 2);
+      }
+    }
+  } catch (error) {
+    console.error('Error loading user info:', error);
+  }
+}
+
+function logout() {
+  localStorage.removeItem('token');
+  localStorage.removeItem('user');
+  window.location.href = '1.html';
 }
 </script>
 

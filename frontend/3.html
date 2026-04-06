@@ -1,12 +1,9 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CoopManager</title>
-
 <script>
 (function () {
   const theme = localStorage.getItem("theme");
@@ -29,7 +26,6 @@
  --primary-soft:#EDE9FE;
  --border:#E0E3EB;
 }
-
 body.dark,
 html.dark body{
  --bg:#0F1020;
@@ -41,8 +37,7 @@ html.dark body{
  --border:#2E314F;
 }
 
-*{ box-sizing:border-box }
-
+*{box-sizing:border-box}
 body{
  margin:0;
  font-family:Inter,sans-serif;
@@ -61,13 +56,11 @@ body{
  display:flex;
  flex-direction:column;
 }
-
 .logo{
  font-size:20px;
  font-weight:700;
  margin-bottom:32px;
 }
-
 .menu a{
  display:block;
  padding:12px 14px;
@@ -78,13 +71,11 @@ body{
  margin-bottom:6px;
  transition:.2s;
 }
-
 .menu a:hover,
 .menu a.active{
  background:var(--primary-soft);
  color:var(--primary);
 }
-
 .user-box{
  margin-top:auto;
  padding-top:16px;
@@ -109,13 +100,13 @@ body{
  align-items:center;
  background:var(--bg);
 }
-
 .actions{
  display:flex;
  gap:14px;
  align-items:center;
 }
 
+/* LANGUAGE */
 .lang button{
  border:none;
  background:none;
@@ -124,7 +115,6 @@ body{
  color:var(--muted);
  padding:6px 10px;
 }
-
 .lang button.active{
  color:var(--text);
  font-weight:600;
@@ -144,23 +134,19 @@ body{
  transition:.3s;
  padding:0;
 }
-
 .theme-btn:hover{
- box-shadow:0 12px 35px rgba(109,40,217,.55);
- transform:translateY(-1px);
+ box-shadow: 0 12px 35px rgba(109,40,217,.55);
+ transform: translateY(-1px);
 }
-
 .theme-btn svg{
  width:22px;
  height:22px;
  color:white;
 }
-
 body:not(.dark) .theme-btn{
  background:linear-gradient(145deg,#ffffff,#e9ecf4);
  border:2px solid #d6daea;
 }
-
 body:not(.dark) .theme-btn svg{
  color:#2d2f4a;
 }
@@ -173,7 +159,6 @@ body:not(.dark) .theme-btn svg{
  gap:24px;
  overflow:auto;
 }
-
 .section{
  background:var(--card);
  border:1px solid var(--border);
@@ -181,61 +166,13 @@ body:not(.dark) .theme-btn svg{
  padding:22px;
  box-shadow:0 8px 24px rgba(0,0,0,.06);
 }
-
 body.dark .section{
  box-shadow:0 8px 24px rgba(0,0,0,.35);
 }
-
 .section h3{
  margin:0 0 12px 0;
  font-size:15px;
  font-weight:600;
-}
-
-/* STATS */
-.stats{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
- gap:16px;
-}
-
-.stat-card{
- background:var(--primary-soft);
- border-radius:14px;
- padding:16px;
- transition:.25s;
-}
-
-.stat-card:hover{
- transform:translateY(-3px);
- box-shadow:0 6px 18px rgba(0,0,0,.08);
-}
-
-.stat-card span{
- display:block;
- font-size:12px;
- color:var(--muted);
-}
-
-.stat-card strong{
- font-size:22px;
- font-weight:700;
-}
-
-
-/* SEARCH */
-.search-bar{
- margin-bottom:14px;
-}
-
-.search-bar input{
- padding:10px 14px;
- border-radius:12px;
- border:1px solid var(--border);
- background:var(--bg);
- color:var(--text);
- font-size:14px;
- width:260px;
 }
 
 /* TABLE */
@@ -243,59 +180,16 @@ body.dark .section{
  width:100%;
  border-collapse:collapse;
 }
-
-.table th,
-.table td{
+.table th, .table td{
  padding:12px 10px;
  border-bottom:1px solid var(--border);
  text-align:left;
  font-size:14px;
 }
-
 .table th{
  color:var(--muted);
  font-size:12px;
  text-transform:uppercase;
-}
-
-/* BADGES */
-.badge{
- padding:6px 10px;
- border-radius:8px;
- font-size:12px;
- font-weight:600;
-}
-
-.badge.ok{ background:#DCFCE7; color:#166534; }
-.badge.low{ background:#FEF9C3; color:#854D0E; }
-.badge.out{ background:#FEE2E2; color:#991B1B; }
-
-/* EMPTY STATE */
-.empty-state{
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- padding:40px 20px;
- text-align:center;
- color:var(--muted);
-}
-
-.empty-icon{
- font-size:38px;
- margin-bottom:10px;
- opacity:.7;
-}
-
-.empty-title{
- font-size:15px;
- font-weight:600;
- color:var(--text);
-}
-
-.empty-sub{
- font-size:13px;
- max-width:320px;
 }
 
 /* FOOTER */
@@ -308,12 +202,97 @@ body.dark .section{
  justify-content:space-between;
  background:var(--bg);
 }
-.table tbody tr:not(:last-child):hover{
+
+/* MEMBERS HEADER */
+.members-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:16px;
+ gap:12px;
+ flex-wrap:wrap;
+}
+.members-header-left{
+ display:flex;
+ margin-top: 10px;
+ gap:12px;
+ align-items:center;
+}
+#searchInput{
+ padding:10px 14px;
+ border-radius:12px;
+ border:1px solid var(--border);
+ font-size:14px;
+ width:260px;
+ background:var(--bg);
+ color:var(--text);
+}
+.filters select{
+ padding:10px 12px;
+ border-radius:10px;
+ border:1px solid var(--border);
+ background:var(--bg);
+ color:var(--text);
+ font-size:13px;
+}
+.add-btn{
+ background:var(--primary);
+ color:white;
+ border:none;
+ padding:10px 16px;
+ border-radius:12px;
+ cursor:pointer;
+ font-size:14px;
+}
+.add-btn:hover{opacity:.9}
+.pagination{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:14px;
+ margin-top:18px;
+}
+.pagination button{
+ padding:6px 12px;
+ border-radius:8px;
+ border:1px solid var(--border);
+ background:var(--card);
+ cursor:pointer;
+}
+
+/* EMPTY STATE */
+.empty-state{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ padding:40px 20px;
+ text-align:center;
+ color:var(--muted);
+}
+.empty-icon{
+ font-size:38px;
+ margin-bottom:10px;
+ opacity:.7;
+}
+.empty-title{
+ font-size:15px;
+ font-weight:600;
+ color:var(--text);
+ margin:4px 0;
+}
+.empty-sub{
+ font-size:13px;
+ max-width:320px;
+}
+.table tbody tr:not(.empty-row):hover{
  background:var(--primary-soft);
 }
-body.dark .badge.ok{ background:#14532D; color:#BBF7D0; }
-body.dark .badge.low{ background:#713F12; color:#FEF08A; }
-body.dark .badge.out{ background:#7F1D1D; color:#FECACA; }
+.table thead{
+ border-bottom:1px solid var(--border);
+}
+/* ===== USER POPUP ===== */
+
 .user-area{
   margin-top:auto;
   position:relative;
@@ -543,7 +522,7 @@ box-shadow:
   padding:12px 14px;
   border-radius:14px;
   border:1px solid var(--border);
-  background:var(--card);
+  background:var(--bg);
   color:var(--text);
   font-size:14px;
 }
@@ -582,87 +561,24 @@ box-shadow:
 .btn-save:hover{
   opacity:.9;
 }
-.btn-add{
- background:var(--primary);
- color:white;
- border:none;
- padding:10px 16px;
- border-radius:12px;
- cursor:pointer;
- font-size:13px;
- font-weight:600;
-}
-
-.btn-add:hover{
- opacity:.9;
-}
-.stock-overlay{
- display:none;
- position:fixed;
- inset:0;
- background:rgba(0,0,0,.55);
- backdrop-filter:blur(6px);
- align-items:center;
- justify-content:center;
- z-index:2000;
-  overflow-y:auto;
-}
-.stock-modal.big{
- width:760px;
- max-height:90vh;
- overflow-y:auto;
- background:var(--card);
- border-radius:24px;
- padding:28px;
- box-shadow:0 40px 100px rgba(0,0,0,.25);
-}
-.stock-modal h2{
- margin-top:0;
- margin-bottom:20px;
-}
-.form-grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:16px;
-}
-
-.form-group select,
-.form-group textarea{
- padding:12px 14px;
- border-radius:14px;
- border:1px solid var(--border);
- background:var(--card);
- color:var(--text);
- font-size:14px;
-}
-
-.form-group textarea{
- min-height:110px;
- resize:vertical;
-}
-
-.form-group.full{
- grid-column:span 2;
-}
-
-
 
 </style>
 </head>
 
 <body>
 
-<div class="sidebar">
-  <div class="logo">CoopManager</div>
 
-  <div class="menu">
-    <a href="2.html" data-i18n="dashboard"></a>
-    <a href="3.html" data-i18n="members"></a>
-    <a href="4.html" data-i18n="finance"></a>
-    <a href="5.html" class="active" data-i18n="stock"></a>
-    <a href="6.html" data-i18n="reports"></a>
-    <a href="7.html" data-i18n="users"></a>
-  </div>
+<div class="sidebar">
+ <div class="logo">CoopManager</div>
+ <div class="menu">
+  <a href="2.html" data-i18n="dashboard"></a>
+  <a href="3.html" class="active" data-i18n="members"></a>
+  <a href="4.html" data-i18n="finance"></a>
+  <a href="5.html" data-i18n="stock"></a>
+  <a href="6.html" data-i18n="reports"></a>
+  <a href="7.html" data-i18n="users"></a>
+  
+ </div>
 <div class="user-area">
 
   <div class="user-trigger" id="userTrigger">
@@ -685,6 +601,7 @@ box-shadow:
     </div>
 
     <div class="divider"></div>
+
 <a href="#" class="popup-item" onclick="openProfile()">
       <svg viewBox="0 0 24 24">
         <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2" fill="none"/>
@@ -762,18 +679,15 @@ box-shadow:
 </div>
 
 <div class="main">
+ <div class="topbar">
+  <h2 data-i18n="members"></h2>
+  <div class="actions">
+   <div class="lang">
+    <button id="frBtn" onclick="setLang('fr')">Français</button>
+    <button id="enBtn" onclick="setLang('en')">English</button>
+   </div>
 
-  <div class="topbar">
-    <h2 data-i18n="stock"></h2>
-
-    <div class="actions">
-      <div class="lang">
-        <button id="frBtn" onclick="setLang('fr')">Français</button>
-        <button id="enBtn" onclick="setLang('en')">English</button>
-      </div>
-
-     
-   <button class="theme-btn" onclick="toggleTheme()">
+       <button class="theme-btn" onclick="toggleTheme()">
      <svg id="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
        <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2" fill="none"/>
        <g stroke="currentColor" stroke-width="2">
@@ -792,74 +706,71 @@ box-shadow:
        <path fill="currentColor" d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z"/>
      </svg>
    </button>
-    </div>
   </div>
+ </div>
 
-  <div class="content">
+ <div class="section">
+  <div class="members-header">
+   <div class="members-header-left">
+<h3 data-i18n="members"></h3>
 
-    <div class="section">
-      <h3 data-i18n="stockOverview"></h3>
+<input type="text" id="searchInput" data-i18n-placeholder="search">
 
-      <div class="stats">
-        <div class="stat-card">
-          <span data-i18n="totalItems"></span>
-          <strong>—</strong>
-        </div>
+     <div class="filters">
+       <select>
+         <option>Type</option>
+         <option>Basic</option>
+         <option>Premium</option>
+       </select>
+       <select>
+         <option>Statut</option>
+         <option>Actif</option>
+         <option>Expiré</option>
+       </select>
+     </div>
+   </div>
+   <button class="add-btn">+ Ajouter</button>
+ </div>
 
-        <div class="stat-card">
-          <span data-i18n="lowStock"></span>
-          <strong>—</strong>
-        </div>
+ <table class="table">
+  <thead>
+   <tr>
+    <th data-i18n="id"></th>
+    <th data-i18n="name"></th>
+    <th data-i18n="email"></th>
+    <th data-i18n="phone"></th>
+    <th data-i18n="type"></th>
+    <th data-i18n="status"></th>
+    <th data-i18n="date"></th>
+    <th data-i18n="actions"></th>
+   </tr>
+  </thead>
 
-        <div class="stat-card">
-          <span data-i18n="outStock"></span>
-          <strong>—</strong>
-        </div>
-      </div>
-    </div>
+  <tbody id="membersTable">
+   <tr class="empty-row">
+    <td colspan="8">
+     <div class="empty-state">
+      <div class="empty-icon">👥</div>
+      <p class="empty-title">Aucun membre pour le moment</p>
+      <p class="empty-sub">Les membres apparaîtront ici après connexion au système</p>
+     </div>
+    </td>
+   </tr>
+  </tbody>
+ </table>
 
-    <div class="section">
-      <h3 data-i18n="products"></h3>
+ <div class="pagination">
+   <button>‹</button>
+   <span>1 / 1</span>
+   <button>›</button>
+ </div>
 
-<div class="search-bar" style="display:flex;justify-content:space-between;align-items:center;">
+ </div>
 
-<input type="text" id="searchStock" data-i18n-placeholder="searchProduct">
-<button class="btn-add" onclick="openStockModal()" data-i18n="addProductBtn"></button>
-
-</div>
-
-      <table class="table">
-        <thead>
-          <tr>
-            <th data-i18n="product"></th>
-            <th data-i18n="category"></th>
-            <th data-i18n="quantity"></th>
-            <th data-i18n="status"></th>
-          </tr>
-        </thead>
-
-        <tbody>
-          <tr>
-            <td colspan="4">
-              <div class="empty-state">
-                <div class="empty-icon">📦</div>
-                <p class="empty-title" data-i18n="noStock"></p>
-                <p class="empty-sub" data-i18n="stockInfo"></p>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-
-    </div>
-
-  </div>
-
-  <div class="footer">
-    <span>© 2026 CoopManager</span>
-    <span data-i18n="rights"></span>
-  </div>
-
+ <div class="footer">
+  <span>© 2026 CoopManager</span>
+  <span data-i18n="rights"></span>
+ </div>
 </div>
 <div class="profile-overlay" id="profileOverlay">
 
@@ -884,231 +795,71 @@ box-shadow:
     </div>
 
     <div class="buttons">
-      <button class="btn-cancel" onclick="closeProfile()"  >Annuler</button>
+      <button class="btn-cancel" onclick="closeProfile()">Annuler</button>
       <button class="btn-save">Enregistrer</button>
     </div>
 
   </div>
 
 </div>
-<div class="stock-overlay" id="stockOverlay">
-
-<div class="stock-modal big">
-
-<h2 data-i18n="addProduct"></h2>
-
-<div class="form-grid">
-
-<div class="form-group">
-<label data-i18n="productName"></label>
-<input type="text" id="name" required>
-</div>
-
-<div class="form-group">
-<label data-i18n="category"></label>
-<input type="text" id="category" required>
-</div>
-
-<div class="form-group">
-<label data-i18n="initialQuantity"></label>
-<input type="number" id="quantity" required>
-</div>
-
-<div class="form-group">
-<label data-i18n="alertLevel"></label>
-<input type="number" id="alert_level" required>
-</div>
-
-<div class="form-group">
-<label data-i18n="unit"></label>
-<select id="productUnit">
-<option>Kg</option>
-<option>Litre</option>
-<option>Pièce</option>
-<option>Boîte</option>
-</select>
-</div>
-
-<div class="form-group">
-<label data-i18n="unitCost"></label>
-<input type="number" id="productCost" required>
-</div>
-
-<div class="form-group">
-<label data-i18n="salePrice"></label>
-<div style="position:relative">
-<input type="number" id="price" required style="padding-right:60px">
-<span style="
- position:absolute;
- right:12px;
- top:50%;
- transform:translateY(-50%);
- color:var(--muted);
- font-size:13px;
-">MAD</span>
-</div>
-</div>
-
-<div class="form-group">
-<label data-i18n="productionDate"></label>
-<input type="date" id="productDate" required>
-</div>
-
-<div class="form-group">
-<label data-i18n="productImage"></label>
-<input type="file" id="productImage" required>
-</div>
-<div class="form-group">
-<label data-i18n="availableSale"></label>
-<select id="productAvailable">
-<option data-i18n="yes"></option>
-<option data-i18n="no"></option>
-</select>
-</div>
-<div class="form-group">
-<label data-i18n="productCode"></label>
-<input type="text" id="sku" required>
-</div>
-<div class="form-group">
-<label data-i18n="promoProduct"></label>
-<select id="productPromo">
-<option data-i18n="yes"></option>
-<option data-i18n="no"></option>
-</select>
-</div>
-<div class="form-group">
-<label data-i18n="weightVolume"></label>
-<input type="text" id="weight" required>
-</div>
-<div class="form-group">
-<label data-i18n="supplier"></label>
-<input type="text" id="supplier" required>
-</div>
-<div class="form-group full">
-<label data-i18n="description"></label>
-<textarea id="productDesc"></textarea>
-</div>
-
-</div>
-
-<div class="buttons">
-<button class="btn-cancel" onclick="closeStockModal()" data-i18n="cancel"></button>
-<button class="btn-save" onclick="saveStock()" data-i18n="addStock"></button>
-</div>
-
-</div>
-</div>
 
 <script src="theme.js"></script>
-<script src="ai.js"></script>
-
 
 <script>
-
-const i18n = {
-
-  fr:{
-    dashboard:"Tableau de bord",
-    members:"Membres",
-    finance:"Finances",
-    stock:"Stock",
-    reports:"Rapports",
-    users:"Utilisateurs",
-    role:"Utilisateur",
-    rights:"Tous droits réservés",
-    stockOverview:"Aperçu du stock",
-    totalItems:"Articles totaux",
-    lowStock:"Stock faible",
-    outStock:"Rupture de stock",
-    products:"Produits",
-    product:"Produit",
-    category:"Catégorie",
-    quantity:"Quantité",
-    status:"Statut",
-    noStock:"Aucun produit en stock",
-    stockInfo:"Les produits apparaîtront ici après connexion au système",
-    searchProduct:"Rechercher un produit...",
-    productName:"Nom du produit",
-    initialQuantity:"Quantité initiale",
-    alertLevel:"Seuil d'alerte",
-    salePrice:"Prix de vente",
-    supplier:"Fournisseur",
-    addProduct:"Ajouter un produit au stock",
-    unit:"Unité",
-    unitCost:"Coût unitaire",
-    productionDate:"Date de production",
-    productImage:"Image du produit",
-    availableSale:"Disponible à la vente",
-    productCode:"Code produit (SKU)",
-    promoProduct:"Produit en promotion",
-    weightVolume:"Poids / Volume",
-    yes:"Oui",
-    no:"Non",
-    cancel:"Annuler",
-     addStock:"Ajouter au stock",
-     addProductBtn:"➕ Ajouter produit",
-    description:"Description"
-  },
-
-  en:{
-    dashboard:"Dashboard",
-    members:"Members",
-    finance:"Finance",
-    stock:"Stock",
-    reports:"Reports",
-    users:"Users",
-    role:"User",
-    rights:"All rights reserved",
-    stockOverview:"Stock overview",
-    totalItems:"Total items",
-    lowStock:"Low stock",
-    outStock:"Out of stock",
-    products:"Products",
-    product:"Product",
-    category:"Category",
-    quantity:"Quantity",
-    status:"Status",
-    searchProduct:"Search product...",
-    productName:"Product name",
-    initialQuantity:"Initial quantity",
-    alertLevel:"Alert level",
-    salePrice:"Sale price",
-    supplier:"Supplier",
-    addProduct:"Add product to stock",
-    unit:"Unit",
-    unitCost:"Unit cost",
-    productionDate:"Production date",
-    productImage:"Product image",
-    availableSale:"Available for sale",
-    productCode:"Product code (SKU)",
-    promoProduct:"Product on promotion",
-    weightVolume:"Weight / Volume",
-    yes:"Yes",
-    no:"No",
-    cancel:"Cancel",
-    addStock:"Add to stock",
-    addProductBtn:"➕ Add product",
-    description:"Description"
-  }
-
+const i18n={
+ fr:{
+  dashboard:"Tableau de bord",
+  members:"Membres",
+  finance:"Finances",
+  stock:"Stock",
+  reports:"Rapports",
+  users:"Utilisateurs",
+  role:"Utilisateur",
+  rights:"Tous droits réservés",
+  id:"ID",
+  name:"Nom",
+  email:"Email",
+  phone:"Téléphone",
+  type:"Type",
+  status:"Statut",
+  date:"Date d'inscription",
+  actions:"Actions",
+    search:"Rechercher un membre..."
+ },
+ en:{
+  dashboard:"Dashboard",
+  members:"Members",
+  finance:"Finance",
+  stock:"Stock",
+  reports:"Reports",
+  users:"Users",
+  role:"User",
+  rights:"All rights reserved",
+  id:"ID",
+  name:"Name",
+  email:"Email",
+  phone:"Phone",
+  type:"Type",
+  status:"Status",
+  date:"Registration date",
+  actions:"Actions",
+    search:"Search member..."
+ }
 };
 
 function setLang(lang){
-  localStorage.setItem("lang",lang);
-  applyLang(lang);
-    if (typeof updateAILanguage === "function") {
-    updateAILanguage();
-  }
+ localStorage.setItem("lang",lang);
+ applyLang(lang);
 }
 
 function applyLang(lang){
-  document.documentElement.lang = lang;
-  document.querySelectorAll("[data-i18n]").forEach(el=>{
-    el.textContent = i18n[lang][el.dataset.i18n];
-  });
-  frBtn.classList.toggle("active",lang==="fr");
-  enBtn.classList.toggle("active",lang==="en");
-  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  el.textContent=i18n[lang][el.dataset.i18n];
+ });
+ frBtn.classList.toggle("active",lang==="fr");
+ enBtn.classList.toggle("active",lang==="en");
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
   const key = el.dataset.i18nPlaceholder;
   if(i18n[lang][key]){
     el.placeholder = i18n[lang][key];
@@ -1160,7 +911,7 @@ window.addEventListener("load", function(){
 
 });
 // ===== Save From Modal =====
-const saveBtn = document.querySelector(".profile-modal .btn-save");
+const saveBtn = document.querySelector(".btn-save");
 
 if(saveBtn){
   saveBtn.addEventListener("click", function(){
@@ -1204,72 +955,156 @@ function openProfile(){
 function closeProfile(){
   document.getElementById("profileOverlay").classList.remove("active");
 }
-function saveStock(){
+</script>
 
-const name = document.getElementById("name").value;
-const category = document.getElementById("category").value;
-const quantity = document.getElementById("quantity").value;
-const alertLevel = document.getElementById("alert_level").value;
-const price = document.getElementById("price").value;
-const sku = document.getElementById("sku").value;
-const weight = document.getElementById("weight").value;
-const supplier = document.getElementById("supplier").value;
+<script>
+// Members API Integration
+let members = [];
+let currentPage = 1;
+const itemsPerPage = 10;
 
-if(name === "" || category === "" || quantity === ""){
- alert("Veuillez remplir les champs obligatoires");
- return;
+// Check authentication
+window.addEventListener('DOMContentLoaded', async function() {
+  const token = localStorage.getItem('token');
+  if (!token) {
+    window.location.href = '1.html';
+    return;
+  }
+  
+  await loadMembers();
+  await loadUserInfo();
+});
+
+async function loadMembers() {
+  try {
+    const token = localStorage.getItem('token');
+    const response = await fetch('/api/members', {
+      headers: {
+        'Authorization': 'Bearer ' + token
+      }
+    });
+    
+    if (response.ok) {
+      members = await response.json();
+      renderMembers();
+    }
+  } catch (error) {
+    console.error('Error loading members:', error);
+  }
 }
 
-let status = "ok";
-
-if(quantity <= 0){
- status = "out";
-}
-else if(quantity <= alertLevel){
- status = "low";
-}
-
-const table = document.querySelector(".table tbody");
-
-const row = document.createElement("tr");
-
-let label="En stock";
-
-if(status==="low"){
- label="Stock faible";
-}
-
-if(status==="out"){
- label="Rupture";
-}
-
-row.innerHTML = `
-<td>${name}</td>
-<td>${category}</td>
-<td>${quantity}</td>
-<td><span class="badge ${status}">${label}</span></td>
-`;
-
-const empty = document.querySelector(".empty-state");
-
-if(empty){
- empty.parentElement.parentElement.remove();
+function renderMembers() {
+  const tbody = document.querySelector('.table tbody');
+  if (!tbody) return;
+  
+  const start = (currentPage - 1) * itemsPerPage;
+  const end = start + itemsPerPage;
+  const paginatedMembers = members.slice(start, end);
+  
+  if (paginatedMembers.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No members found</td></tr>';
+    return;
+  }
+  
+  tbody.innerHTML = paginatedMembers.map(member => `
+    <tr>
+      <td>${member.memberId || 'N/A'}</td>
+      <td>${member.name}</td>
+      <td>${member.cin}</td>
+      <td>${member.email || 'N/A'}</td>
+      <td>${member.phone || 'N/A'}</td>
+      <td><span class="badge ${member.status === 'active' ? 'ok' : 'out'}">${member.status}</span></td>
+      <td>
+        <button onclick="editMember('${member._id}')">Edit</button>
+        <button onclick="deleteMember('${member._id}')">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+  
+  renderPagination();
 }
 
-table.appendChild(row);
-
-closeStockModal();
-
+function renderPagination() {
+  const totalPages = Math.ceil(members.length / itemsPerPage);
+  const pagination = document.querySelector('.pagination');
+  if (!pagination) return;
+  
+  pagination.innerHTML = '';
+  
+  for (let i = 1; i <= totalPages; i++) {
+    const btn = document.createElement('button');
+    btn.textContent = i;
+    btn.className = i === currentPage ? 'active' : '';
+    btn.onclick = () => {
+      currentPage = i;
+      renderMembers();
+    };
+    pagination.appendChild(btn);
+  }
 }
-function openStockModal(){
- document.getElementById("stockOverlay").style.display = "flex";
-}
-function closeStockModal(){
- document.getElementById("stockOverlay").style.display = "none";
 
- document.querySelectorAll("#stockOverlay input").forEach(i=>i.value="");
- document.querySelectorAll("#stockOverlay textarea").forEach(t=>t.value="");
- document.querySelectorAll("#stockOverlay select").forEach(s=>s.selectedIndex=0);
+async function loadUserInfo() {
+  try {
+    const token = localStorage.getItem('token');
+    const response = await fetch('/api/auth/me', {
+      headers: {
+        'Authorization': 'Bearer ' + token
+      }
+    });
+    
+    if (response.ok) {
+      const data = await response.json();
+      const user = data.user;
+      
+      const nameEl = document.querySelector('.user-name');
+      const usernameEl = document.querySelector('.user-username');
+      const avatarEl = document.querySelector('.user-trigger .avatar');
+      
+      if (nameEl) nameEl.textContent = user.name;
+      if (usernameEl) usernameEl.textContent = '@' + (user.email.split('@')[0]);
+      if (avatarEl) {
+        const names = user.name.split(' ');
+        let initials = '';
+        names.forEach(n => {
+          if (n.length > 0) initials += n[0].toUpperCase();
+        });
+        avatarEl.textContent = initials.slice(0, 2);
+      }
+    }
+  } catch (error) {
+    console.error('Error loading user info:', error);
+  }
+}
+
+function editMember(id) {
+  // Implement edit functionality
+  console.log('Edit member:', id);
+}
+
+async function deleteMember(id) {
+  if (!confirm('Are you sure you want to delete this member?')) return;
+  
+  try {
+    const token = localStorage.getItem('token');
+    const response = await fetch(`/api/members/${id}`, {
+      method: 'DELETE',
+      headers: {
+        'Authorization': 'Bearer ' + token
+      }
+    });
+    
+    if (response.ok) {
+      await loadMembers();
+    }
+  } catch (error) {
+    console.error('Error deleting member:', error);
+  }
+}
+
+function logout() {
+  localStorage.removeItem('token');
+  localStorage.removeItem('user');
+  window.location.href = '1.html';
 }
 </script>
 

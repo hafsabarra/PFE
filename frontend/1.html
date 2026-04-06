@@ -337,10 +337,10 @@ button:hover::after{
     <p data-i18n="subtitle">Secure professional access</p>
   </div>
 
-<form>
+<form id="loginForm">
     <div class="field">
       <label data-i18n="email">EMAIL</label>
-      <input type="email" required>
+      <input type="email" id="email" required>
     </div>
 
     <div class="field">
@@ -358,7 +358,8 @@ button:hover::after{
       
     </div>
 
-    <button  data-i18n="authenticate"></button>
+    <button type="submit" data-i18n="authenticate"></button>
+    <div id="errorMessage" style="color:red;text-align:center;margin-top:10px;display:none;"></div>
   </form>
 </div>
 <script src="theme.js"></script>
@@ -447,6 +448,41 @@ document.addEventListener("DOMContentLoaded", () => {
   const isDark = document.body.classList.contains("dark");
   document.getElementById("sun").style.display  = isDark ? "none" : "block";
   document.getElementById("moon").style.display = isDark ? "block" : "none";
+});
+</script>
+
+<script>
+// Login API Integration
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+  const errorDiv = document.getElementById('errorMessage');
+  
+  try {
+    const response = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ email, password })
+    });
+    
+    const data = await response.json();
+    
+    if (response.ok) {
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('user', JSON.stringify(data.user));
+      window.location.href = '2.html';
+    } else {
+      errorDiv.textContent = data.error || 'Login failed';
+      errorDiv.style.display = 'block';
+    }
+  } catch (error) {
+    errorDiv.textContent = 'Network error. Please try again.';
+    errorDiv.style.display = 'block';
+  }
 });
 </script>
 

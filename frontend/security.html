@@ -434,5 +434,86 @@ if(localStorage.getItem("theme") === "dark"){
 }
 </script>
 
+<script>
+// Security API Integration
+
+// Check authentication
+window.addEventListener('DOMContentLoaded', async function() {
+  const token = localStorage.getItem('token');
+  if (!token) {
+    window.location.href = '1.html';
+    return;
+  }
+  
+  await loadSecurityInfo();
+});
+
+async function loadSecurityInfo() {
+  try {
+    const token = localStorage.getItem('token');
+    const response = await fetch('/api/auth/me', {
+      headers: {
+        'Authorization': 'Bearer ' + token
+      }
+    });
+    
+    if (response.ok) {
+      const data = await response.json();
+      const user = data.user;
+      
+      // Update email display
+      const emailEl = document.getElementById('userEmail');
+      if (emailEl) emailEl.textContent = user.email;
+      
+      // Update password last update
+      const passwordLastUpdate = document.getElementById('passwordLastUpdate');
+      if (passwordLastUpdate) {
+        passwordLastUpdate.textContent = 'Last updated: ' + new Date(user.createdAt).toLocaleDateString();
+      }
+    }
+  } catch (error) {
+    console.error('Error loading security info:', error);
+  }
+}
+
+// Logout from all devices
+const logoutAllBtn = document.querySelector('[data-i18n="logoutAll"]');
+if (logoutAllBtn) {
+  logoutAllBtn.addEventListener('click', async function() {
+    if (!confirm('Are you sure you want to log out from all devices?')) return;
+    
+    try {
+      const token = localStorage.getItem('token');
+      // Note: This would require a backend endpoint to invalidate all sessions
+      // For now, just clear local storage
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.href = '1.html';
+    } catch (error) {
+      console.error('Error logging out:', error);
+    }
+  });
+}
+
+// Delete account
+const deleteBtn = document.querySelector('[data-i18n="delete"]');
+if (deleteBtn) {
+  deleteBtn.addEventListener('click', async function() {
+    if (!confirm('Are you sure you want to delete your account? This action cannot be undone.')) return;
+    
+    try {
+      const token = localStorage.getItem('token');
+      // Note: This would require a backend endpoint to delete user account
+      // For now, just clear local storage
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.href = '1.html';
+    } catch (error) {
+      console.error('Error deleting account:', error);
+    }
+  });
+}
+</script>
+
 </body>
 </html>

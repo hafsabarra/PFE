@@ -4,10 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CoopManager</title>
+<script>
+(function () {
+  const theme = localStorage.getItem("theme");
+  if (theme === "dark") {
+    document.documentElement.classList.add("dark");
+  }
+})();
+</script>
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+
 :root{
  --bg:#F0F1F4;
  --card:#FFFFFF;
@@ -17,8 +26,8 @@
  --primary-soft:#EDE9FE;
  --border:#E0E3EB;
 }
-
-body.dark, html.dark body{
+body.dark,
+html.dark body{
  --bg:#0F1020;
  --card:#17182B;
  --text:#EAEAF0;
@@ -28,8 +37,7 @@ body.dark, html.dark body{
  --border:#2E314F;
 }
 
-*{box-sizing:border-box;}
-
+*{box-sizing:border-box}
 body{
  margin:0;
  font-family:Inter,sans-serif;
@@ -48,74 +56,36 @@ body{
  display:flex;
  flex-direction:column;
 }
-
-.logo{
- font-size:20px;
- font-weight:700;
- margin-bottom:32px;
-}
-
+.logo{font-size:20px;font-weight:700;margin-bottom:32px;}
 .menu a{
- display:block;
- padding:12px 14px;
- border-radius:12px;
- font-size:14px;
- text-decoration:none;
- color:var(--text);
- margin-bottom:6px;
- transition:.2s;
+ display:block;padding:12px 14px;border-radius:12px;
+ font-size:14px;text-decoration:none;color:var(--text);
+ margin-bottom:6px;transition:.2s;
 }
-
-.menu a:hover,
-.menu a.active{
- background:var(--primary-soft);
- color:var(--primary);
+.menu a:hover,.menu a.active{
+ background:var(--primary-soft);color:var(--primary);
 }
-
 .user-box{
- margin-top:auto;
- padding-top:16px;
+ margin-top:auto;padding-top:16px;
  border-top:1px solid var(--border);
- font-size:13px;
- color:var(--muted);
+ font-size:13px;color:var(--muted);
 }
 
 /* MAIN */
-.main{
- flex:1;
- display:flex;
- flex-direction:column;
-}
+.main{flex:1;display:flex;flex-direction:column;}
 
 /* TOPBAR */
 .topbar{
- padding:22px 32px;
- border-bottom:1px solid var(--border);
- display:flex;
- justify-content:space-between;
- align-items:center;
+ padding:22px 32px;border-bottom:1px solid var(--border);
+ display:flex;justify-content:space-between;align-items:center;
  background:var(--bg);
 }
-
-.actions{
- display:flex;
- gap:14px;
- align-items:center;
-}
-
+.actions{display:flex;gap:14px;align-items:center;}
 .lang button{
- border:none;
- background:none;
- font-size:13px;
- cursor:pointer;
- color:var(--muted);
- padding:6px 10px;
+ border:none;background:none;font-size:13px;
+ cursor:pointer;color:var(--muted);padding:6px 10px;
 }
-
-.lang button.active{
- color:var(--text);
- font-weight:600;
-}
+.lang button.active{color:var(--text);font-weight:600;}
 
 /* THEME BUTTON */
 .theme-btn{
@@ -131,64 +101,89 @@ body{
  transition:.3s;
  padding:0;
 }
-
 .theme-btn:hover{
- box-shadow:0 12px 35px rgba(109,40,217,.55);
- transform:translateY(-1px);
+ box-shadow: 0 12px 35px rgba(109,40,217,.55);
+ transform: translateY(-1px);
 }
-
 .theme-btn svg{
  width:22px;
  height:22px;
  color:white;
 }
-
 body:not(.dark) .theme-btn{
  background:linear-gradient(145deg,#ffffff,#e9ecf4);
  border:2px solid #d6daea;
 }
-
 body:not(.dark) .theme-btn svg{
  color:#2d2f4a;
 }
 
 /* CONTENT */
-.content{
- flex:1;
- padding:32px;
- display:grid;
- gap:24px;
- overflow:auto;
-}
-
+.content{flex:1;padding:32px;display:grid;gap:24px;overflow:auto;}
 .section{
- background:var(--card);
- border:1px solid var(--border);
- border-radius:18px;
- padding:22px;
+ background:var(--card);border:1px solid var(--border);
+ border-radius:18px;padding:22px;
  box-shadow:0 8px 24px rgba(0,0,0,.06);
 }
+body.dark .section{box-shadow:0 8px 24px rgba(0,0,0,.35);}
+.section h3{margin:0 0 12px 0;font-size:15px;font-weight:600;}
 
-body.dark .section{
- box-shadow:0 8px 24px rgba(0,0,0,.35);
+/* STATS CARDS */
+.stats{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:16px;
+}
+.stat-card{
+ background:var(--primary-soft);
+ border-radius:14px;
+ padding:16px;
+}
+.stat-card span{
+ display:block;
+ font-size:12px;
+ color:var(--muted);
+}
+.stat-card strong{
+ font-size:20px;
 }
 
-.section h3{
- margin:0;
- font-size:15px;
- font-weight:600;
+/* TABLE */
+.table{width:100%;border-collapse:collapse;}
+.table th,.table td{
+ padding:12px 10px;border-bottom:1px solid var(--border);
+ text-align:left;font-size:14px;
 }
+.table th{
+ color:var(--muted);font-size:12px;text-transform:uppercase;
+}
+
+/* EMPTY STATE */
+.empty-state{
+ display:flex;flex-direction:column;align-items:center;
+ justify-content:center;padding:40px 20px;text-align:center;
+ color:var(--muted);
+}
+.empty-icon{font-size:38px;margin-bottom:10px;opacity:.7;}
+.empty-title{font-size:15px;font-weight:600;color:var(--text);}
+.empty-sub{font-size:13px;max-width:320px;}
 
 /* FOOTER */
 .footer{
- padding:16px 32px;
- border-top:1px solid var(--border);
- font-size:12px;
- color:var(--muted);
- display:flex;
- justify-content:space-between;
- background:var(--bg);
+ padding:16px 32px;border-top:1px solid var(--border);
+ font-size:12px;color:var(--muted);
+ display:flex;justify-content:space-between;background:var(--bg);
 }
+.stat-card{
+ transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.stat-card:hover{
+ transform: translateY(-3px);
+ box-shadow: 0 8px 20px rgba(0,0,0,.08);
+}
+.amount-positive{ color:#16A34A; font-weight:600; }
+.amount-negative{ color:#DC2626; font-weight:600; }
 .user-area{
   margin-top:auto;
   position:relative;
@@ -235,132 +230,42 @@ body.dark .section{
   color:var(--muted);
 }
 
-body.dark .user-popup{
-  box-shadow:
-    0 10px 25px rgba(0,0,0,.5),
-    0 20px 60px rgba(0,0,0,.7);
-}
-.divider{
-  height:1px;
-  background:rgba(0,0,0,.05);
-  margin:8px 0;
-}
-
-body.dark .divider{
-  background:rgba(255,255,255,.06);
-}
-
-.popup-header{
-  display:flex;
-  gap:12px;
-  align-items:center;
-  padding:10px;
-}
-
-.popup-item{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:10px;
-  border-radius:12px;
-  text-decoration:none;
-  color:var(--text);
-  font-size:14px;
-  transition:.15s;
-}
-
-.popup-item svg,
-.logout-btn svg{
-  width:18px;
-  height:18px;
-}
-
-.popup-item:hover{
-  background:var(--primary-soft);
-}
-
-.divider{
-  height:1px;
-  background:var(--border);
-  margin:6px 0;
-}
-
-.logout-btn{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  background:none;
-  border:none;
-  padding:10px;
-  border-radius:12px;
-  font-size:14px;
-  color:#DC2626;
-  cursor:pointer;
-}
-
-.logout-btn:hover{
-  background:rgba(220,38,38,.08);
-}
 /* Dropdown */
 
-.user-menu{
-  margin-top:10px;
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:18px;
-  padding:10px;
-  display:none;
-  flex-direction:column;
-  gap:4px;
-}
+
 .user-popup{
   position:absolute;
-  bottom:70px;
+
+  bottom:70px;   /* بدل top بـ bottom */
+
+
+  opacity:0;
+  transform:translateY(10px);
   left:0;
   width:280px;
   background:var(--card);
-  border:1px solid var(--border);
   border-radius:18px;
-  box-shadow:0 25px 60px rgba(0,0,0,.18);
   padding:12px;
   display:flex;
   flex-direction:column;
   gap:4px;
 
   opacity:0;
-  transform:translateY(10px);
+
   pointer-events:none;
   transition:.2s ease;
-  border:1px solid rgba(0,0,0,.06);
-    box-shadow:
-    0 10px 25px rgba(0,0,0,.08),
-    0 20px 60px rgba(0,0,0,.12);
-}
 
+  border:1px solid var(--border);
+box-shadow:
+  0 15px 35px rgba(0,0,0,.12),
+  0 40px 80px rgba(0,0,0,.18);
+}
 .user-popup.active{
   opacity:1;
   transform:translateY(0);
   pointer-events:auto;
 }
 
-.user-menu a{
-  padding:8px 12px;
-  border-radius:12px;
-  text-decoration:none;
-  color:var(--text);
-  font-size:13px;
-  transition:.15s;
-}
-
-.user-menu a:hover{
-  background:var(--primary-soft);
-}
-
-.menu-separator{
-  height:1px;
-  background:var(--border);
-  margin:6px 0;
-}
 
 .logout-btn{
   background:none;
@@ -387,39 +292,44 @@ body.dark .divider{
   transform:translateX(4px);
   color:var(--primary);
 }
-.profile-overlay{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.4);
-  backdrop-filter:blur(6px);
+.popup-header{
   display:flex;
-  justify-content:center;
+  gap:12px;
   align-items:center;
-  opacity:0;
-  pointer-events:none;
-  transition:.25s ease;
-  z-index:999;
+  padding:10px;
 }
 
-.profile-overlay.active{
-  opacity:1;
-  pointer-events:auto;
+.popup-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px;
+  border-radius:12px;
+  text-decoration:none;
+  color:var(--text);
+  font-size:14px;
+  transition:.15s;
 }
 
-.profile-modal{
-  width:480px;
-  background:var(--card);
-  border-radius:24px;
-  padding:40px;
-  box-shadow:0 40px 90px rgba(0,0,0,.3);
-  transform:translateY(20px);
-  opacity:0;
-  transition:.25s ease;
+.popup-item:hover{
+  background:var(--primary-soft);
 }
 
-.profile-overlay.active .profile-modal{
-  transform:translateY(0);
-  opacity:1;
+.popup-item svg,
+.logout-btn svg{
+  width:18px;
+  height:18px;
+}
+
+.divider{
+  height:1px;
+  background:var(--border);
+  margin:8px 0;
+}
+.avatar.large{
+  width:44px;
+  height:44px;
+  font-size:15px;
 }
 /* ===== PROFILE MODAL ===== */
 
@@ -542,18 +452,18 @@ body.dark .divider{
 .btn-save:hover{
   opacity:.9;
 }
+
 </style>
 </head>
 
 <body>
-  
 
 <div class="sidebar">
  <div class="logo">CoopManager</div>
  <div class="menu">
-  <a href="2.html" class="active" data-i18n="dashboard"></a>
+  <a href="2.html" data-i18n="dashboard"></a>
   <a href="3.html" data-i18n="members"></a>
-  <a href="4.html" data-i18n="finance"></a>
+  <a href="4.html" class="active" data-i18n="finance"></a>
   <a href="5.html" data-i18n="stock"></a>
   <a href="6.html" data-i18n="reports"></a>
   <a href="7.html" data-i18n="users"></a>
@@ -561,6 +471,7 @@ body.dark .divider{
 <div class="user-area">
 
   <div class="user-trigger" id="userTrigger">
+    
     <div class="avatar">HB</div>
     <div class="user-text">
       <div class="user-name">Hafsa Barra</div>
@@ -577,7 +488,6 @@ body.dark .divider{
         <div class="popup-username">@hafsabarra7</div>
       </div>
     </div>
-    
 
     <div class="divider"></div>
 
@@ -588,7 +498,6 @@ body.dark .divider{
       </svg>
       Profile
     </a>
-
 
 <a href="settings.html" class="popup-item">
   <svg viewBox="0 0 24 24">
@@ -660,13 +569,14 @@ body.dark .divider{
 
 <div class="main">
  <div class="topbar">
-  <h2 data-i18n="dashboard"></h2>
+  <h2 data-i18n="finance"></h2>
   <div class="actions">
    <div class="lang">
     <button id="frBtn" onclick="setLang('fr')">Français</button>
     <button id="enBtn" onclick="setLang('en')">English</button>
    </div>
-     <button class="theme-btn" onclick="toggleTheme()">
+
+   <button class="theme-btn" onclick="toggleTheme()">
      <svg id="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
        <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2" fill="none"/>
        <g stroke="currentColor" stroke-width="2">
@@ -689,14 +599,46 @@ body.dark .divider{
  </div>
 
  <div class="content">
-  <div class="section"><h3 data-i18n="stats"></h3></div>
-  <div class="section"><h3 data-i18n="activities"></h3></div>
-  <div class="section"><h3 data-i18n="financeData"></h3></div>
-  <div class="section"><h3 data-i18n="alerts"></h3></div>
+
+  <div class="section">
+   <h3 data-i18n="financeOverview"></h3>
+   <div class="stats">
+    <div class="stat-card"><span data-i18n="income"></span><strong>—</strong></div>
+    <div class="stat-card"><span data-i18n="expenses"></span><strong>—</strong></div>
+    <div class="stat-card"><span data-i18n="balance"></span><strong>—</strong></div>
+   </div>
+  </div>
+
+  <div class="section">
+   <h3 data-i18n="transactions"></h3>
+   <table class="table">
+    <thead>
+     <tr>
+      <th data-i18n="date"></th>
+      <th data-i18n="description"></th>
+      <th data-i18n="category"></th>
+      <th data-i18n="amount"></th>
+      <th data-i18n="status"></th>
+     </tr>
+    </thead>
+    <tbody id="financeTable">
+     <tr>
+      <td colspan="5">
+       <div class="empty-state">
+        <div class="empty-icon">💳</div>
+        <p class="empty-title">Aucune transaction</p>
+        <p class="empty-sub">Les opérations financières apparaîtront ici après connexion au système</p>
+       </div>
+      </td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+
  </div>
 
  <div class="footer">
-  <span>©️ 2026 CoopManager</span>
+  <span>© 2026 CoopManager</span>
   <span data-i18n="rights"></span>
  </div>
 </div>
@@ -735,84 +677,62 @@ body.dark .divider{
 <script src="ai.js"></script>
 
 <script>
-const i18n = {
+
+const i18n={
  fr:{
-  dashboard:"Tableau de bord",
-  members:"Membres",
-  finance:"Finances",
-  stock:"Stock",
-  reports:"Rapports",
-  users:"Utilisateurs",
-  role:"Utilisateur",
-  rights:"Tous droits réservés",
-  stats:"Zone statistiques",
-  activities:"Activités récentes",
-  financeData:"Données financières",
-  alerts:"Notifications & alertes"
+  dashboard:"Tableau de bord",members:"Membres",finance:"Finances",
+  stock:"Stock",reports:"Rapports",users:"Utilisateurs",
+  role:"Utilisateur",rights:"Tous droits réservés",
+  financeOverview:"Aperçu financier",
+  income:"Revenus",expenses:"Dépenses",balance:"Solde",
+  transactions:"Transactions",
+  date:"Date",description:"Description",category:"Catégorie",
+  amount:"Montant",status:"Statut"
  },
  en:{
-  dashboard:"Dashboard",
-  members:"Members",
-  finance:"Finance",
-  stock:"Stock",
-  reports:"Reports",
-  users:"Users",
-  role:"User",
-  rights:"All rights reserved",
-  stats:"Statistics area",
-  activities:"Recent activities",
-  financeData:"Financial data",
-  alerts:"Notifications & alerts"
+  dashboard:"Dashboard",members:"Members",finance:"Finance",
+  stock:"Stock",reports:"Reports",users:"Users",
+  role:"User",rights:"All rights reserved",
+  financeOverview:"Financial overview",
+  income:"Income",expenses:"Expenses",balance:"Balance",
+  transactions:"Transactions",
+  date:"Date",description:"Description",category:"Category",
+  amount:"Amount",status:"Status"
  }
 };
-
 function setLang(lang){
- localStorage.setItem("lang", lang);
- applyLang(lang);
-   if (typeof updateAILanguage === "function") {
+  localStorage.setItem("lang", lang);
+  applyLang(lang);
+
+  if (typeof updateAILanguage === "function") {
     updateAILanguage();
   }
 }
 
+
 function applyLang(lang){
- document.documentElement.lang = lang;
+ document.documentElement.lang=lang;
  document.querySelectorAll("[data-i18n]").forEach(el=>{
-   el.textContent = i18n[lang][el.dataset.i18n];
+  el.textContent=i18n[lang][el.dataset.i18n];
  });
- frBtn.classList.toggle("active", lang==="fr");
- enBtn.classList.toggle("active", lang==="en");
+ frBtn.classList.toggle("active",lang==="fr");
+ enBtn.classList.toggle("active",lang==="en");
 }
+
+applyLang(localStorage.getItem("lang")||"fr");
 const trigger = document.getElementById("userTrigger");
 const popup = document.getElementById("userPopup");
 
-trigger.addEventListener("click", (e)=>{
-  e.stopPropagation();
-  popup.classList.toggle("active");
-});
+if(trigger && popup){
+  trigger.addEventListener("click",(e)=>{
+    e.stopPropagation();
+    popup.classList.toggle("active");
+  });
 
-document.addEventListener("click", ()=>{
-  popup.classList.remove("active");
-});
-applyLang(localStorage.getItem("lang")||"fr");
-function openProfile(){
-  popup.classList.remove("active");
-  document.getElementById("profileOverlay").classList.add("active");
+  document.addEventListener("click",()=>{
+    popup.classList.remove("active");
+  });
 }
-function closeProfile(){
-  document.getElementById("profileOverlay").classList.remove("active");
-}
-const overlay = document.getElementById("profileOverlay");
-
-overlay.addEventListener("click", (e)=>{
-  if(e.target === overlay){
-    closeProfile();
-  }
-});
-document.addEventListener("keydown", (e)=>{
-  if(e.key === "Escape"){
-    closeProfile();
-  }
-});
 // ===== Load Profile Data from LocalStorage =====
 window.addEventListener("load", function(){
 
@@ -876,16 +796,145 @@ if(saveBtn){
     closeProfile();
   });
 }
-const links = document.querySelectorAll(".menu a");
-const currentPage = window.location.pathname.split("/").pop();
 
-links.forEach(link=>{
-  if(link.getAttribute("href") === currentPage){
-    link.classList.add("active");
+
+function openProfile(){
+  popup.classList.remove("active");
+  document.getElementById("profileOverlay").classList.add("active");
+}
+
+function closeProfile(){
+  document.getElementById("profileOverlay").classList.remove("active");
+}
+</script>
+
+<script>
+// Finance API Integration
+let transactions = [];
+
+// Check authentication
+window.addEventListener('DOMContentLoaded', async function() {
+  const token = localStorage.getItem('token');
+  if (!token) {
+    window.location.href = '1.html';
+    return;
   }
+  
+  await loadFinanceData();
+  await loadUserInfo();
 });
 
+async function loadFinanceData() {
+  try {
+    const token = localStorage.getItem('token');
+    const response = await fetch('/api/finance', {
+      headers: {
+        'Authorization': 'Bearer ' + token
+      }
+    });
+    
+    if (response.ok) {
+      const data = await response.json();
+      transactions = data.transactions;
+      
+      // Update summary cards
+      const statCards = document.querySelectorAll('.stat-card strong');
+      if (statCards.length >= 3) {
+        statCards[0].textContent = (data.summary.totalIncome || 0).toLocaleString() + ' MAD';
+        statCards[1].textContent = (data.summary.totalExpense || 0).toLocaleString() + ' MAD';
+        statCards[2].textContent = (data.summary.balance || 0).toLocaleString() + ' MAD';
+      }
+      
+      renderTransactions();
+    }
+  } catch (error) {
+    console.error('Error loading finance data:', error);
+  }
+}
 
+function renderTransactions() {
+  const tbody = document.querySelector('.table tbody');
+  if (!tbody) return;
+  
+  if (transactions.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No transactions found</td></tr>';
+    return;
+  }
+  
+  tbody.innerHTML = transactions.map(t => `
+    <tr>
+      <td>${new Date(t.date).toLocaleDateString()}</td>
+      <td>${t.category}</td>
+      <td>${t.description || 'N/A'}</td>
+      <td class="${t.type === 'income' ? 'amount-positive' : 'amount-negative'}">
+        ${t.type === 'income' ? '+' : '-'}${t.amount.toLocaleString()} MAD
+      </td>
+      <td><span class="badge ${t.type === 'income' ? 'ok' : 'out'}">${t.type}</span></td>
+      <td>
+        <button onclick="deleteTransaction('${t._id}')">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function loadUserInfo() {
+  try {
+    const token = localStorage.getItem('token');
+    const response = await fetch('/api/auth/me', {
+      headers: {
+        'Authorization': 'Bearer ' + token
+      }
+    });
+    
+    if (response.ok) {
+      const data = await response.json();
+      const user = data.user;
+      
+      const nameEl = document.querySelector('.user-name');
+      const usernameEl = document.querySelector('.user-username');
+      const avatarEl = document.querySelector('.user-trigger .avatar');
+      
+      if (nameEl) nameEl.textContent = user.name;
+      if (usernameEl) usernameEl.textContent = '@' + (user.email.split('@')[0]);
+      if (avatarEl) {
+        const names = user.name.split(' ');
+        let initials = '';
+        names.forEach(n => {
+          if (n.length > 0) initials += n[0].toUpperCase();
+        });
+        avatarEl.textContent = initials.slice(0, 2);
+      }
+    }
+  } catch (error) {
+    console.error('Error loading user info:', error);
+  }
+}
+
+async function deleteTransaction(id) {
+  if (!confirm('Are you sure you want to delete this transaction?')) return;
+  
+  try {
+    const token = localStorage.getItem('token');
+    const response = await fetch(`/api/finance/${id}`, {
+      method: 'DELETE',
+      headers: {
+        'Authorization': 'Bearer ' + token
+      }
+    });
+    
+    if (response.ok) {
+      await loadFinanceData();
+    }
+  } catch (error) {
+    console.error('Error deleting transaction:', error);
+  }
+}
+
+function logout() {
+  localStorage.removeItem('token');
+  localStorage.removeItem('user');
+  window.location.href = '1.html';
+}
 </script>
 
 

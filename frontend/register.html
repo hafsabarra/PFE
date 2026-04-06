@@ -309,12 +309,12 @@ transition:transform .2s ease, box-shadow .2s ease;
 
 <div class="form-group">
   <label class="label" data-i18n-label="name"></label>
-  <input type="text" data-i18n-placeholder="name" required>
+  <input type="text" id="name" data-i18n-placeholder="name" required>
 </div>
 
 <div class="form-group">
   <label class="label" data-i18n-label="email"></label>
-  <input type="email" data-i18n-placeholder="email" required>
+  <input type="email" id="email" data-i18n-placeholder="email" required>
 </div>
 <div class="form-group">
   <label class="label" data-i18n-label="password"></label>
@@ -336,9 +336,11 @@ transition:transform .2s ease, box-shadow .2s ease;
     <path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7z"/>
     <circle cx="12" cy="12" r="3"/>
   </svg>
+  <small id="confirmError" style="color:red;display:none;"></small>
 </div>
 
  <button type="submit" class="btn" data-i18n="signup"></button>
+    <div id="errorMessage" style="color:red;text-align:center;margin-top:10px;display:none;"></div>
 
 
   </form>
@@ -484,6 +486,49 @@ document.getElementById('signupForm').addEventListener('submit', e => {
 
 
 
+</script>
+
+<script>
+// Registration API Integration
+document.getElementById('signupForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+  const confirmPassword = document.getElementById('confirmPassword').value;
+  const errorDiv = document.getElementById('errorMessage');
+  
+  if (password !== confirmPassword) {
+    errorDiv.textContent = 'Passwords do not match';
+    errorDiv.style.display = 'block';
+    return;
+  }
+  
+  try {
+    const response = await fetch('/api/auth/register', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ name, email, password })
+    });
+    
+    const data = await response.json();
+    
+    if (response.ok) {
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('user', JSON.stringify(data.user));
+      window.location.href = '2.html';
+    } else {
+      errorDiv.textContent = data.error || 'Registration failed';
+      errorDiv.style.display = 'block';
+    }
+  } catch (error) {
+    errorDiv.textContent = 'Network error. Please try again.';
+    errorDiv.style.display = 'block';
+  }
+});
 </script>
 
 
